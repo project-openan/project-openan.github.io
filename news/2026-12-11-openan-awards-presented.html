@@ -1,540 +1,268 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The 2026 OpenAN Awards have been presented | OpenAN</title>
-  <meta name="description" content="At ONE Summit 2026 in Tokyo, OpenAN presented six awards to four organizations and six individuals for their contributions to agent-driven autonomous networks.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="../src/images/openan-logo.png">
-  <style>
-    /* ---------------------------------------------------------------
-       Same story, brighter room: warm paper, cobalt ink, and the two
-       colours the crystal star throws back - sun yellow and aqua.
-       Photos are handled like prints laid on a table.
-       --------------------------------------------------------------- */
-    :root {
-      --paper: #f7f2e8;
-      --paper-deep: #efe7d7;
-      --ink: #0b246b;
-      --ink-soft: #46558c;
-      --sun: #ffc940;
-      --aqua: #35b9e8;
-      --white: #ffffff;
-      --rule: rgba(11, 36, 107, .14);
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenAN Annual Award 2026 Have been Presented | OpenAN</title>
+<meta name="description" content="At ONE Summit 2026 in Tokyo, OpenAN presented six awards to four organizations and six individuals for their contributions to agent-driven autonomous networks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../src/images/openan-logo.png">
+<link rel="stylesheet" href="../components/navbar.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="theme-paper.css">
+<style>
+  /* Page-specific: award recipients inside a .section card.
+     Colours, type and the print framing all come from theme-paper.css. */
+  .recipients {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 32px;
+    align-items: end;
+    list-style: none;
+    margin: 22px 0 0;
+    padding: 0;
+  }
+  .recipient { min-width: 0; }
+  .name {
+    display: block;
+    margin-bottom: 14px;
+    font-family: var(--face-display);
+    font-weight: 800;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    line-height: 1.02;
+    letter-spacing: -.02em;
+    color: var(--ink);
+  }
+  .name .surname { white-space: nowrap; }
 
-      --display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
-      --text: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
-      --gutter: clamp(20px, 4vw, 40px);
-    }
+  /* one recipient, one photo: the name sits beside the print */
+  .recipient--feature {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: 28px;
+    align-items: center;
+  }
+  .recipient--feature .name { margin-bottom: 0; font-size: clamp(1.9rem, 3.6vw, 2.8rem); }
 
-    *, *::before, *::after { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
+  /* a portrait trophy beside the stage photo */
+  .recipient--duo {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 20px 28px;
+    align-items: center;
+  }
+  .recipient--duo .name { grid-column: 1 / -1; margin-bottom: 0; }
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: var(--text);
-      font-size: 17px;
-      line-height: 1.6;
-      color: var(--ink);
-      background-color: var(--paper);
-      background-image: radial-gradient(rgba(11, 36, 107, .07) 1px, transparent 1.3px);
-      background-size: 26px 26px;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    h1, h2, h3, p, ul, figure { margin: 0; padding: 0; }
-    ul { list-style: none; }
-    img { display: block; max-width: 100%; height: auto; }
-
-    a {
-      color: inherit;
-      text-decoration: underline;
-      text-decoration-thickness: 1.5px;
-      text-underline-offset: .2em;
-      text-decoration-color: var(--aqua);
-    }
-    a:hover { text-decoration-color: var(--ink); }
-    :focus-visible { outline: 3px solid var(--aqua); outline-offset: 4px; border-radius: 4px; }
-
-    .skip {
-      position: absolute;
-      left: var(--gutter);
-      top: -120px;
-      z-index: 10;
-      padding: 10px 16px;
-      background: var(--ink);
-      color: var(--paper);
-      border-radius: 999px;
-    }
-    .skip:focus { top: 16px; }
-
-    .wrap {
-      width: min(1200px, 100% - var(--gutter) * 2);
-      margin-inline: auto;
-    }
-
-    .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
-
-    /* ---------- site header ---------- */
-    .site-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      padding-top: clamp(20px, 3vh, 32px);
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-family: var(--display);
-      font-weight: 700;
-      font-size: 1.15rem;
-      letter-spacing: -.01em;
-      text-decoration: none;
-    }
-    .brand img { height: 30px; width: auto; }
-    .site-head nav a {
-      font-family: var(--display);
-      font-weight: 600;
-      font-size: .95rem;
-      text-decoration: none;
-      padding: .35em .9em;
-      border: 1.5px solid var(--ink);
-      border-radius: 999px;
-    }
-    .site-head nav a:hover { background: var(--ink); color: var(--paper); }
-
-    /* ---------- hero ---------- */
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-      gap: clamp(32px, 5vw, 64px);
-      align-items: center;
-      padding: clamp(36px, 7vh, 80px) 0 clamp(48px, 8vh, 96px);
-    }
-    .tag {
-      display: inline-block;
-      font-family: var(--display);
-      font-weight: 700;
-      font-size: .95rem;
-      line-height: 1.2;
-      background: var(--sun);
-      padding: .45em 1em;
-      border-radius: 999px;
-      transform: rotate(-2deg);
-    }
-    .hero h1 {
-      margin-top: clamp(18px, 3vh, 28px);
-      font-family: var(--display);
-      font-weight: 800;
-      font-size: clamp(2.6rem, 5.9vw, 5.1rem);
-      line-height: .97;
-      letter-spacing: -.03em;
-    }
-    .hero h1 mark {
-      background: linear-gradient(transparent 58%, var(--sun) 58%, var(--sun) 93%, transparent 93%);
-      color: inherit;
-      padding: 0 .06em;
-    }
-    .lede {
-      margin-top: clamp(20px, 3vh, 28px);
-      max-width: 46ch;
-      font-size: clamp(1.05rem, 1.3vw, 1.2rem);
-      color: var(--ink-soft);
-    }
-
-    /* prints: white border, a little tilt, a soft shadow */
-    .print {
-      margin: 0;
-      background: var(--white);
-      padding: 10px 10px 12px;
-      border-radius: 6px;
-      box-shadow: 0 14px 34px rgba(11, 36, 107, .2);
-      transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s;
-    }
-    .print img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 2px; }
-
-    .collage { position: relative; padding-bottom: clamp(64px, 9vw, 120px); }
-    .collage .print--a { width: 92%; margin-left: 4%; transform: rotate(-2.5deg); }
-    .collage .print--b { position: absolute; left: 0; bottom: 0; width: 34%; transform: rotate(4deg); }
-    .collage .print--b img { aspect-ratio: 1; }
-    .seal {
-      position: absolute;
-      top: -64px;
-      right: 0;
-      width: clamp(96px, 10vw, 120px);
-      height: auto;
-      animation: spin 42s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* ---------- award tracks ---------- */
-    .track { padding-top: clamp(48px, 8vh, 96px); }
-    .track-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 10px 28px;
-      margin-bottom: clamp(20px, 3.5vh, 32px);
-    }
-    .track-head h2 {
-      display: flex;
-      align-items: center;
-      gap: .28em;
-      font-family: var(--display);
-      font-weight: 800;
-      font-size: clamp(2.1rem, 4.6vw, 3.5rem);
-      line-height: 1;
-      letter-spacing: -.03em;
-    }
-    .track-head h2 svg { width: .62em; height: .62em; fill: var(--sun); flex: none; }
-    .track-head p { color: var(--ink-soft); max-width: 46ch; }
-
-    .award {
-      padding: clamp(28px, 4.5vh, 44px) 0 clamp(32px, 5vh, 52px);
-      border-top: 2px solid var(--rule);
-    }
-    .award-head {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
-      gap: 12px 32px;
-      align-items: start;
-      margin-bottom: clamp(22px, 3.5vh, 32px);
-    }
-    .award h3 {
-      font-family: var(--display);
-      font-weight: 700;
-      font-size: clamp(1rem, 1.6vw, 1.4rem);
-      line-height: 1.15;
-      letter-spacing: -.01em;
-    }
-    .award h3 span {
-      display: inline-block;
-      padding: .3em .8em;
-      border-radius: 999px;
-      background: var(--ink);
-      color: var(--paper);
-    }
-    .award:nth-of-type(even) h3 span { background: var(--sun); color: var(--ink); }
-    .award-head p { color: var(--ink-soft); max-width: 58ch; }
-
-    .recipients {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 40px 32px;
-      align-items: end;
-    }
-    .recipient { min-width: 0; container-type: inline-size; }
-    .name {
-      display: block;
-      font-family: var(--display);
-      font-weight: 800;
-      font-size: clamp(1.9rem, 4vw, 2.8rem);
-      font-size: clamp(1.6rem, 9cqi, 2.8rem);
-      line-height: 1;
-      letter-spacing: -.02em;
-      margin-bottom: 18px;
-    }
-    .name .surname { white-space: nowrap; }
-
-    .prints { display: grid; gap: 20px; }
-    .prints .print:nth-child(odd) { transform: rotate(-1.6deg); }
-    .prints .print:nth-child(even) { transform: rotate(1.8deg); }
-
-    /* one recipient, one photo: the name sits beside the print */
-    .recipient--feature {
-      display: grid;
-      grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
-      gap: 32px;
-      align-items: center;
-    }
-    .recipient--feature .name { margin-bottom: 0; font-size: clamp(2.2rem, 5.2vw, 3.8rem); }
-
-    /* Huawei: the trophy is a portrait frame, so it stands beside the stage photo */
-    .recipient--duo {
-      display: grid;
-      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-      grid-template-areas: "name trophy" "stage trophy";
-      gap: 18px 32px;
-    }
-    .recipient--duo .name { grid-area: name; margin-bottom: 0; }
-    .recipient--duo .print--stage { grid-area: stage; transform: rotate(-1.6deg); }
-    .recipient--duo .print--trophy { grid-area: trophy; transform: rotate(1.8deg); display: grid; }
-    .recipient--duo .print--trophy img { aspect-ratio: auto; }
-
-    .print:hover,
-    .prints .print:hover,
-    .collage .print:hover {
-      transform: rotate(0deg) translateY(-5px);
-      box-shadow: 0 24px 46px rgba(11, 36, 107, .26);
-    }
-
-    /* ---------- about ---------- */
-    .wave { display: block; width: 100%; height: clamp(28px, 4vw, 56px); margin-top: clamp(56px, 9vh, 104px); }
-    .about { background: var(--ink); color: var(--paper); padding: clamp(40px, 6vh, 72px) 0 clamp(56px, 9vh, 104px); }
-    .about-inner {
-      display: grid;
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      gap: clamp(32px, 5vw, 64px);
-      align-items: center;
-    }
-    .about h2 {
-      font-family: var(--display);
-      font-weight: 800;
-      font-size: clamp(2.1rem, 4.2vw, 3.2rem);
-      line-height: 1;
-      letter-spacing: -.03em;
-      margin-bottom: 20px;
-    }
-    .about p { color: rgba(247, 242, 232, .84); max-width: 58ch; }
-    .about p + p { margin-top: 16px; color: var(--paper); }
-    .about a { color: var(--sun); text-decoration-color: rgba(255, 201, 64, .6); }
-    .about a:hover { text-decoration-color: var(--sun); }
-    .about .print { transform: rotate(2deg); box-shadow: 0 18px 40px rgba(3, 12, 44, .5); }
-
-    .site-foot {
-      padding: 28px 0 40px;
-      font-size: .9rem;
-      color: var(--ink-soft);
-    }
-
-    /* ---------- entrance ---------- */
-    @keyframes rise {
-      from { opacity: 0; translate: 0 18px; }
-      to { opacity: 1; translate: 0 0; }
-    }
-    .hero-copy > *, .collage > * { animation: rise .7s cubic-bezier(.2, .7, .2, 1) backwards; }
-    .hero-copy > :nth-child(2) { animation-delay: .08s; }
-    .hero-copy > :nth-child(3) { animation-delay: .16s; }
-    .collage > .print--a { animation-delay: .1s; }
-    .collage > .print--b { animation-delay: .22s; }
-    .collage > .seal { animation: spin 42s linear infinite, rise .7s .3s cubic-bezier(.2, .7, .2, 1) backwards; }
-
-    /* ---------- responsive ---------- */
-    @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr; }
-      .collage { width: min(100%, 520px); margin-inline: auto; margin-top: 60px; }
-      .award-head, .about-inner { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 700px) {
-      .recipient--feature, .recipient--duo { grid-template-columns: 1fr; grid-template-areas: none; }
-      .recipient--duo > .name,
-      .recipient--duo > .print--stage,
-      .recipient--duo > .print--trophy { grid-area: auto; }
-    }
-    @media (max-width: 520px) {
-      body { font-size: 16px; }
-      .collage .print--a { width: 94%; margin-left: 3%; }
-      .collage .print--b { width: 40%; }
-      .award h3 span { padding: .35em .7em; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .seal, .hero-copy > *, .collage > * { animation: none; }
-      .print { transition: none; }
-    }
-  </style>
+  @media (max-width: 700px) {
+    .recipient--feature,
+    .recipient--duo { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
 <body>
-  <svg class="sprite" aria-hidden="true" focusable="false">
-    <symbol id="star" viewBox="0 0 100 100">
-      <polygon points="50,0 62.34,33.01 97.55,34.55 69.97,56.49 79.39,90.45 50,71 20.61,90.45 30.03,56.49 2.45,34.55 37.66,33.01"/>
-    </symbol>
-  </svg>
+<!-- NAVBAR COMPONENT — injected from components/navbar.html by components/navbar.js -->
+<div id="navbar" data-active="news">
+  <noscript>
+    <div class="container" style="display:flex; align-items:center; gap:18px; flex-wrap:wrap; padding-top:14px; padding-bottom:14px; font-size:0.9rem;">
+      <a href="../index.html" style="font-weight:600;">OpenAN</a>
+      <a href="../index.html#about">About</a>
+      <a href="../best-practices.html">Best Practices</a>
+      <a href="../architecture.html">Architecture</a>
+      <a href="../index.html#roadmap">Roadmap</a>
+      <a href="../index.html#community">Community</a>
+      <a href="../governance.html">Governance</a>
+      <a href="../news.html">News</a>
+    </div>
+  </noscript>
+</div>
 
-  <a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="star" viewBox="0 0 100 100">
+    <polygon points="50,0 62.34,33.01 97.55,34.55 69.97,56.49 79.39,90.45 50,71 20.61,90.45 30.03,56.49 2.45,34.55 37.66,33.01"/>
+  </symbol>
+</svg>
 
-  <header class="site-head wrap">
-    <a class="brand" href="../index.html">
-      <img src="../src/images/openan-logo.png" alt="" width="48" height="30">
-      <span>OpenAN</span>
-    </a>
-    <nav aria-label="Site"><a href="../news.html">News</a></nav>
+<div class="page">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="breadcrumb-sep" aria-hidden="true">/</span>
+    <a href="../news.html">News</a>
+    <span class="breadcrumb-sep" aria-hidden="true">/</span>
+    <span class="breadcrumb-current" aria-current="page">OpenAN Annual Award 2026 Have been Presented</span>
+  </nav>
+
+  <header class="hero hero--long">
+    <div class="hero-copy">
+      <p class="tag">OpenAN Annual Award 2026</p>
+      <h1>OpenAN Annual Award 2026 <mark>Have been Presented</mark></h1>
+      <p class="lede">At ONE Summit 2026 in Tokyo, OpenAN presented six awards to four organizations and six individuals for their contributions to agent-driven autonomous networks.</p>
+      <p class="subtitle">News &middot; December 11, 2026 &middot; by OpenAN</p>
+      <div class="news-pills">
+        <span class="category-pill community">Community</span>
+        <span class="news-tag">Awards</span>
+        <span class="news-tag">ONE Summit</span>
+        <span class="news-tag">Recognition</span>
+      </div>
+    </div>
+
+    <div class="collage">
+      <figure class="print print--a">
+        <img src="../src/images/news/contents/openan-awards-2026/all-participants-awards.jpg" width="1600" height="1069" alt="The 2026 OpenAN Award recipients on stage at ONE Summit 2026 in Tokyo">
+      </figure>
+      <figure class="print print--b">
+        <img src="../src/images/news/contents/openan-awards-2026/hero-star.jpg" width="1175" height="1175" alt="A crystal star trophy from the 2026 OpenAN Awards on its blue glass base">
+      </figure>
+      <svg class="seal" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+        <defs>
+          <path id="seal-ring" d="M100,100 m-68,0 a68,68 0 1,1 136,0 a68,68 0 1,1 -136,0"/>
+        </defs>
+        <circle cx="100" cy="100" r="97" fill="#ffc940"/>
+        <text font-family="Bricolage Grotesque, sans-serif" font-size="14.5" font-weight="700" fill="#0b246b" letter-spacing="1.4">
+          <textPath href="#seal-ring">OPENAN AWARDS 2026 &#9733; ONE SUMMIT TOKYO &#9733;</textPath>
+        </text>
+        <use href="#star" x="64" y="64" width="72" height="72" fill="#0b246b"/>
+      </svg>
+    </div>
   </header>
 
-  <main id="main">
-    <article>
-      <header class="hero wrap">
-        <div class="hero-copy">
-          <p class="tag">OpenAN Annual Award 2026</p>
-          <h1>The 2026 OpenAN Awards have been <mark>presented.</mark></h1>
-          <p class="lede">At ONE Summit 2026 in Tokyo, OpenAN presented six awards to four organizations and six individuals for their contributions to agent-driven autonomous networks.</p>
-        </div>
+  <section class="track">
+    <div class="track-head">
+      <h2>Enterprise Awards</h2>
+      <p>For organizations leading OpenAN adoption, innovation, and ecosystem development.</p>
+    </div>
 
-        <div class="collage">
-          <figure class="print print--a">
-            <img src="../src/images/news/contents/openan-awards-2026/all-participants-awards.jpg" width="1600" height="1069" alt="The 2026 OpenAN Award recipients on stage at ONE Summit 2026 in Tokyo">
-          </figure>
-          <figure class="print print--b">
-            <img src="../src/images/news/contents/openan-awards-2026/hero-star.jpg" width="1175" height="1175" alt="A crystal star trophy from the 2026 OpenAN Awards on its blue glass base">
-          </figure>
-          <svg class="seal" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-            <defs>
-              <path id="seal-ring" d="M100,100 m-68,0 a68,68 0 1,1 136,0 a68,68 0 1,1 -136,0"/>
-            </defs>
-            <circle cx="100" cy="100" r="97" fill="#ffc940"/>
-            <text font-family="Bricolage Grotesque, sans-serif" font-size="14.5" font-weight="700" fill="#0b246b" letter-spacing="1.4">
-              <textPath href="#seal-ring">OPENAN AWARDS 2026 ★ ONE SUMMIT TOKYO ★</textPath>
-            </text>
-            <use href="#star" x="64" y="64" width="72" height="72" fill="#0b246b"/>
-          </svg>
-        </div>
-      </header>
-
-      <section class="track wrap" aria-labelledby="enterprise">
-        <div class="track-head">
-          <h2 id="enterprise"><svg aria-hidden="true"><use href="#star"/></svg>Enterprise Awards</h2>
-          <p>For organizations leading OpenAN adoption, innovation, and ecosystem development.</p>
-        </div>
-
-        <div class="award">
-          <div class="award-head">
-            <h3><span>OpenAN Industry Leadership Award</span></h3>
-            <p>Recognize organizations demonstrating strong leadership in OpenAN adoption, deployment, and ecosystem development.</p>
+    <div class="section">
+      <h2>OpenAN Industry Leadership Award</h2>
+      <p>Recognize organizations demonstrating strong leadership in OpenAN adoption, deployment, and ecosystem development.</p>
+      <ul class="recipients">
+        <li class="recipient recipient--feature">
+          <span class="name">China Mobile</span>
+          <div class="prints">
+            <figure class="print"><img src="../src/images/news/contents/openan-awards-2026/award-china-mobile.jpg" width="1600" height="1069" alt="The Industry Leadership Award trophy, engraved Winner, China Mobile"></figure>
           </div>
-          <ul class="recipients">
-            <li class="recipient recipient--feature">
-              <span class="name">China Mobile</span>
-              <div class="prints">
-                <figure class="print"><img src="../src/images/news/contents/openan-awards-2026/award-china-mobile.jpg" width="1600" height="1069" alt="The Industry Leadership Award trophy, engraved Winner, China Mobile"></figure>
-              </div>
-            </li>
-          </ul>
-        </div>
+        </li>
+      </ul>
+    </div>
 
-        <div class="award">
-          <div class="award-head">
-            <h3><span>OpenAN Innovation Award</span></h3>
-            <p>Recognize outstanding technical innovation, use cases, or solutions built with OpenAN.</p>
+    <div class="section">
+      <h2>OpenAN Innovation Award</h2>
+      <p>Recognize outstanding technical innovation, use cases, or solutions built with OpenAN.</p>
+      <ul class="recipients">
+        <li class="recipient">
+          <span class="name">Orange</span>
+          <div class="prints">
+            <figure class="print"><img src="../src/images/news/contents/openan-awards-2026/award-orange.jpg" width="1600" height="1069" alt="The Innovation Award trophy, engraved Winner, Orange"></figure>
+            <figure class="print"><img src="../src/images/news/contents/openan-awards-2026/stage-orange.jpg" width="1600" height="1069" alt="The Innovation Award is presented to Orange on stage"></figure>
           </div>
-          <ul class="recipients">
-            <li class="recipient">
-              <span class="name">Orange</span>
-              <div class="prints">
-                <figure class="print"><img src="../src/images/news/contents/openan-awards-2026/award-orange.jpg" width="1600" height="1069" alt="The Innovation Award trophy, engraved Winner, Orange"></figure>
-                <figure class="print"><img src="../src/images/news/contents/openan-awards-2026/stage-orange.jpg" width="1600" height="1069" alt="The Innovation Award is presented to Orange on stage"></figure>
-              </div>
-            </li>
-            <li class="recipient">
-              <span class="name">ZTE</span>
-              <div class="prints">
-                <figure class="print"><img src="../src/images/news/contents/openan-awards-2026/award-zte.jpg" width="1600" height="1069" alt="The Innovation Award trophy, engraved Winner, ZTE"></figure>
-                <figure class="print"><img src="../src/images/news/contents/openan-awards-2026/stage-zte.jpg" width="1600" height="1069" alt="The Innovation Award is presented to ZTE on stage"></figure>
-              </div>
-            </li>
-          </ul>
-        </div>
-
-        <div class="award">
-          <div class="award-head">
-            <h3><span>OpenAN Community Contribution Award</span></h3>
-            <p>Recognize organizations making significant contributions to code, architecture, testing, documentation, or community development.</p>
+        </li>
+        <li class="recipient">
+          <span class="name">ZTE</span>
+          <div class="prints">
+            <figure class="print"><img src="../src/images/news/contents/openan-awards-2026/award-zte.jpg" width="1600" height="1069" alt="The Innovation Award trophy, engraved Winner, ZTE"></figure>
+            <figure class="print"><img src="../src/images/news/contents/openan-awards-2026/stage-zte.jpg" width="1600" height="1069" alt="The Innovation Award is presented to ZTE on stage"></figure>
           </div>
-          <ul class="recipients">
-            <li class="recipient recipient--duo">
-              <span class="name">Huawei</span>
-              <figure class="print print--stage"><img src="../src/images/news/contents/openan-awards-2026/stage-huawei.jpg" width="1600" height="1069" alt="The Community Contribution Award is presented to Huawei on stage"></figure>
-              <figure class="print print--trophy"><img src="../src/images/news/contents/openan-awards-2026/award-huawei.jpg" width="1200" height="1384" alt="The Community Contribution Award trophy, engraved Winner, Huawei"></figure>
-            </li>
-          </ul>
-        </div>
-      </section>
+        </li>
+      </ul>
+    </div>
 
-      <section class="track wrap" aria-labelledby="individual">
-        <div class="track-head">
-          <h2 id="individual"><svg aria-hidden="true"><use href="#star"/></svg>Individual Awards</h2>
-          <p>For community members whose expertise and dedication move the project forward.</p>
-        </div>
+    <div class="section">
+      <h2>OpenAN Community Contribution Award</h2>
+      <p>Recognize organizations making significant contributions to code, architecture, testing, documentation, or community development.</p>
+      <ul class="recipients">
+        <li class="recipient recipient--duo">
+          <span class="name">Huawei</span>
+          <figure class="print print--stage"><img src="../src/images/news/contents/openan-awards-2026/stage-huawei.jpg" width="1600" height="1069" alt="The Community Contribution Award is presented to Huawei on stage"></figure>
+          <figure class="print print--trophy print--portrait"><img src="../src/images/news/contents/openan-awards-2026/award-huawei.jpg" width="1200" height="1384" alt="The Community Contribution Award trophy, engraved Winner, Huawei"></figure>
+        </li>
+      </ul>
+    </div>
+  </section>
 
-        <div class="award">
-          <div class="award-head">
-            <h3><span>OpenAN Outstanding Contributor Award</span></h3>
-            <p>Recognize individuals making outstanding contributions to OpenAN technology and community development.</p>
+  <section class="track">
+    <div class="track-head">
+      <h2>Individual Awards</h2>
+      <p>For community members whose expertise and dedication move the project forward.</p>
+    </div>
+
+    <div class="section">
+      <h2>OpenAN Outstanding Contributor Award</h2>
+      <p>Recognize individuals making outstanding contributions to OpenAN technology and community development.</p>
+      <ul class="recipients">
+        <li class="recipient">
+          <span class="name">Jie Zhou</span>
+          <div class="prints">
+            <figure class="print"><img src="../src/images/news/contents/openan-awards-2026/individual-zhoujie.jpg" width="1600" height="1069" alt="The Outstanding Contributor Award trophy, engraved Winner, Jie Zhou"></figure>
           </div>
-          <ul class="recipients">
-            <li class="recipient">
-              <span class="name">Jie Zhou</span>
-              <div class="prints">
-                <figure class="print"><img src="../src/images/news/contents/openan-awards-2026/individual-zhoujie.jpg" width="1600" height="1069" alt="The Outstanding Contributor Award trophy, engraved Winner, Jie Zhou"></figure>
-              </div>
-            </li>
-            <li class="recipient">
-              <span class="name">Hongyuan Wang</span>
-              <div class="prints">
-                <figure class="print"><img src="../src/images/news/contents/openan-awards-2026/individual-wanghongyuan.jpg" width="1600" height="1069" alt="The Outstanding Contributor Award trophy, engraved Winner, Hongyuan Wang"></figure>
-              </div>
-            </li>
-          </ul>
-        </div>
-
-        <div class="award">
-          <div class="award-head">
-            <h3><span>OpenAN Technical Leadership Award</span></h3>
-            <p>Recognize individuals demonstrating exceptional leadership in architecture, standards, technical direction, or cross-project collaboration.</p>
+        </li>
+        <li class="recipient">
+          <span class="name">Hongyuan Wang</span>
+          <div class="prints">
+            <figure class="print"><img src="../src/images/news/contents/openan-awards-2026/individual-wanghongyuan.jpg" width="1600" height="1069" alt="The Outstanding Contributor Award trophy, engraved Winner, Hongyuan Wang"></figure>
           </div>
-          <ul class="recipients">
-            <li class="recipient recipient--feature">
-              <span class="name">Sha Li</span>
-              <div class="prints">
-                <figure class="print"><img src="../src/images/news/contents/openan-awards-2026/individual-lisha.jpg" width="1600" height="1069" alt="The Technical Leadership Award trophy, engraved Winner, Sha Li"></figure>
-              </div>
-            </li>
-          </ul>
-        </div>
+        </li>
+      </ul>
+    </div>
 
-        <div class="award">
-          <div class="award-head">
-            <h3><span>OpenAN Community Champion Award</span></h3>
-            <p>Recognize individuals making outstanding contributions to community building, partner engagement, knowledge sharing, and ecosystem growth.</p>
+    <div class="section">
+      <h2>OpenAN Technical Leadership Award</h2>
+      <p>Recognize individuals demonstrating exceptional leadership in architecture, standards, technical direction, or cross-project collaboration.</p>
+      <ul class="recipients">
+        <li class="recipient recipient--feature">
+          <span class="name">Sha Li</span>
+          <div class="prints">
+            <figure class="print"><img src="../src/images/news/contents/openan-awards-2026/individual-lisha.jpg" width="1600" height="1069" alt="The Technical Leadership Award trophy, engraved Winner, Sha Li"></figure>
           </div>
-          <ul class="recipients">
-            <li class="recipient">
-              <span class="name">Ullas Krishnan</span>
-              <div class="prints">
-                <figure class="print"><img src="../src/images/news/contents/openan-awards-2026/individual-ullas.jpg" width="1600" height="1069" alt="The Community Champion Award trophy, engraved Winner, Ullas Krishnan"></figure>
-              </div>
-            </li>
-            <li class="recipient">
-              <span class="name">Eduardo Panciera</span>
-              <div class="prints">
-                <figure class="print"><img src="../src/images/news/contents/openan-awards-2026/individual-eduardo.jpg" width="1600" height="1069" alt="The Community Champion Award trophy, engraved Winner, Eduardo Panciera"></figure>
-              </div>
-            </li>
-            <li class="recipient">
-              <span class="name">Boonchoung <span class="surname">Tansuthepverawongse</span></span>
-              <div class="prints">
-                <figure class="print"><img src="../src/images/news/contents/openan-awards-2026/individual-boonchoung.jpg" width="1600" height="1069" alt="The Community Champion Award trophy, engraved Winner, Boonchoung Tansuthepverawongse"></figure>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </section>
+        </li>
+      </ul>
+    </div>
 
-      <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <path d="M0,34 C180,62 360,4 540,30 S900,62 1080,30 S1320,4 1440,26 V60 H0 Z" fill="#0b246b"/>
-      </svg>
-      <section class="about" aria-labelledby="about">
-        <div class="about-inner wrap">
-          <div>
-            <h2 id="about">About the awards</h2>
-            <p>The OpenAN Awards were introduced in 2026 to celebrate the organizations and individuals driving the growth of agent-driven autonomous networks. The program has two tracks: Enterprise Awards for organizations and Individual Awards for community members. Whether through code, architecture, standards, deployments, or community building, the awards spotlight the people and companies making the OpenAN ecosystem thrive.</p>
-            <p>For the full program details &mdash; award categories, eligibility, evaluation criteria, and timeline &mdash; see <a href="https://lf-networking.atlassian.net/wiki/spaces/OpenAN/pages/1530036227/OpenAN+Annual+Awards+2026">OpenAN Annual Awards 2026</a>.</p>
+    <div class="section">
+      <h2>OpenAN Community Champion Award</h2>
+      <p>Recognize individuals making outstanding contributions to community building, partner engagement, knowledge sharing, and ecosystem growth.</p>
+      <ul class="recipients">
+        <li class="recipient">
+          <span class="name">Ullas Krishnan</span>
+          <div class="prints">
+            <figure class="print"><img src="../src/images/news/contents/openan-awards-2026/individual-ullas.jpg" width="1600" height="1069" alt="The Community Champion Award trophy, engraved Winner, Ullas Krishnan"></figure>
           </div>
-          <figure class="print">
-            <img src="../src/images/news/contents/openan-awards-2026/trophies-row.jpg" width="1600" height="1069" alt="A row of 2026 OpenAN star trophies">
-          </figure>
-        </div>
-      </section>
-    </article>
-  </main>
+        </li>
+        <li class="recipient">
+          <span class="name">Eduardo Panciera</span>
+          <div class="prints">
+            <figure class="print"><img src="../src/images/news/contents/openan-awards-2026/individual-eduardo.jpg" width="1600" height="1069" alt="The Community Champion Award trophy, engraved Winner, Eduardo Panciera"></figure>
+          </div>
+        </li>
+        <li class="recipient">
+          <span class="name">Boonchoung <span class="surname">Tansuthepverawongse</span></span>
+          <div class="prints">
+            <figure class="print"><img src="../src/images/news/contents/openan-awards-2026/individual-boonchoung.jpg" width="1600" height="1069" alt="The Community Champion Award trophy, engraved Winner, Boonchoung Tansuthepverawongse"></figure>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
 
-  <footer class="site-foot wrap">
-    <p>An LF Networking Candidate Project</p>
-  </footer>
+  <section class="band">
+    <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0,34 C180,62 360,4 540,30 S900,62 1080,30 S1320,4 1440,26 V60 H0 Z" fill="#0b246b"/>
+    </svg>
+    <div class="band-body">
+      <div>
+        <h2>About the awards</h2>
+        <p>The OpenAN Awards were introduced in 2026 to celebrate the organizations and individuals driving the growth of agent-driven autonomous networks. The program has two tracks: Enterprise Awards for organizations and Individual Awards for community members. Whether through code, architecture, standards, deployments, or community building, the awards spotlight the people and companies making the OpenAN ecosystem thrive.</p>
+        <p>For the full program details &mdash; award categories, eligibility, evaluation criteria, and timeline &mdash; see <a href="https://lf-networking.atlassian.net/wiki/spaces/OpenAN/pages/1530036227/OpenAN+Annual+Awards+2026">OpenAN Annual Awards 2026</a>.</p>
+      </div>
+      <figure class="print">
+        <img src="../src/images/news/contents/openan-awards-2026/trophies-row.jpg" width="1600" height="1069" alt="A row of 2026 OpenAN star trophies">
+      </figure>
+    </div>
+  </section>
+
+  <p class="footer-note">An LF Networking Candidate Project</p>
+</div>
+
+<script src="../components/navbar.js"></script>
 </body>
 </html>
