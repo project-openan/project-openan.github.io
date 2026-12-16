@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>News — A2A-T: From Standard to Open Source, Accelerating AN L4 Multi-Agent Collaboration | OpenAN</title>
+<meta name="description" content="At the LFN ONE Summit in Tokyo, Yonglong Wang, Lead of the OpenAN A2A-T Working Group, delivered a keynote on how A2A-T accelerates AN L4 multi-agent collaboration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../src/images/openan-logo.png">
+<link rel="stylesheet" href="../components/navbar.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="theme-paper.css">
+</head>
+<body>
+<!-- NAVBAR COMPONENT — injected from components/navbar.html by components/navbar.js -->
+<div id="navbar" data-active="news">
+  <noscript>
+    <div class="container" style="display:flex; align-items:center; gap:18px; flex-wrap:wrap; padding-top:14px; padding-bottom:14px; font-size:0.9rem;">
+      <a href="../index.html" style="font-weight:600;">OpenAN</a>
+      <a href="../index.html#about">About</a>
+      <a href="../best-practices.html">Best Practices</a>
+      <a href="../architecture.html">Architecture</a>
+      <a href="../index.html#roadmap">Roadmap</a>
+      <a href="../index.html#community">Community</a>
+      <a href="../governance.html">Governance</a>
+      <a href="../news.html">News</a>
+    </div>
+  </noscript>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="star" viewBox="0 0 100 100">
+    <polygon points="50,0 62.34,33.01 97.55,34.55 69.97,56.49 79.39,90.45 50,71 20.61,90.45 30.03,56.49 2.45,34.55 37.66,33.01"/>
+  </symbol>
+</svg>
+
+<div class="page">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="breadcrumb-sep" aria-hidden="true">/</span>
+    <a href="../news.html">News</a>
+    <span class="breadcrumb-sep" aria-hidden="true">/</span>
+    <span class="breadcrumb-current" aria-current="page">A2A-T: From Standard to Open Source, Accelerating AN L4 Multi-Agent Collaboration</span>
+  </nav>
+
+  <header class="hero hero--long">
+    <div class="hero-copy">
+      <p class="tag">ONE Summit 2026 &middot; Tokyo</p>
+      <h1>A2A-T: From Standard to Open Source, Accelerating <mark>AN L4 Multi-Agent Collaboration</mark></h1>
+      <p class="subtitle">News &middot; December 10, 2026 &middot; by OpenAN</p>
+      <div class="news-pills">
+        <span class="category-pill event">Event</span>
+        <span class="news-tag">A2A-T</span>
+        <span class="news-tag">ONE Summit</span>
+        <span class="news-tag">AN L4</span>
+      </div>
+    </div>
+
+    <div class="collage">
+      <figure class="print print--a">
+        <img src="../src/images/news/covers/a2a-t-one-summit-keynote.jpg" width="1221" height="948" alt="Yonglong Wang delivering the A2A-T keynote at ONE Summit Japan">
+      </figure>
+      <svg class="seal" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+        <defs>
+          <path id="seal-ring" d="M100,100 m-68,0 a68,68 0 1,1 136,0 a68,68 0 1,1 -136,0"/>
+        </defs>
+        <circle cx="100" cy="100" r="97" fill="#ffc940"/>
+        <text font-family="Bricolage Grotesque, sans-serif" font-size="14.5" font-weight="700" fill="#0b246b" letter-spacing="1.4">
+          <textPath href="#seal-ring">ONE SUMMIT 2026 &#9733; TOKYO &#9733; OPENAN</textPath>
+        </text>
+        <use href="#star" x="64" y="64" width="72" height="72" fill="#0b246b"/>
+      </svg>
+    </div>
+  </header>
+
+  <div class="section">
+    <p>[Tokyo, Japan, December 10, 2026] — At the LFN ONE Summit, Yonglong Wang, Lead of the OpenAN A2A-T Working Group, delivered a keynote titled “A2A-T Enables AN L4 Multi-Agent Collaboration.” He shared the core design philosophy and key value of A2A-T—a telecom-oriented agent interaction protocol—along with its open-source progress and global joint innovation practices, calling on industry partners to widely adopt A2A-T, advance it from pilot trials to live-network commercial deployment, co-build the OpenAN open-source ecosystem, and accelerate AN L4 deployment.</p>
+  </div>
+
+  <div class="section">
+    <h2>Toward AN L4: From “Talking” to “Deterministic Collaboration”</h2>
+    <p>As agents emerge at scale across telecom networks, multi-agent collaboration across layers, domains, and vendors has become a key enabler for AN L4. The keynote noted that while the native A2A protocol addresses agent interoperability, telecom-grade scenarios still face three major challenges: semantic ambiguity from free-text interaction, efficiency bottlenecks due to a lack of control mechanisms in negotiation, and the absence of runtime security authorization for agent-initiated network operations.</p>
+    <p>As a telecom-grade extension based on A2A, A2A-T addresses these challenges through four core extensions—Task-T, Negotiation-T, Notification-T, and Authorization-T—which respectively enable structured task interaction, controlled negotiation, autonomous network event subscription and reporting, and agent-initiated network operation authorization. Together, they deliver high-determinism, high-efficiency, and high-security collaboration across layers, domains, and vendors.</p>
+  </div>
+
+  <div class="section">
+    <h2>A2A-T Open Source: From Standard to Implementation</h2>
+    <p>In open source, A2A-T serves as one of the core components of the OpenAN project under LFN and has completed the journey from TMF standard to open-source implementation. Built on the A2A extension mechanism, the A2A-T SDK is compatible with the A2A protocol and aligned with the TMF A2A-T specification (IG1453/IG1453A), achieving bidirectional alignment with both the A2A protocol and the standard; by encapsulating extension implementation details, it reduces integration complexity for operators and partners.</p>
+    <p>In the OpenAN 2026 Winter Release, the latest version of the A2A-T SDK, v1.2.2, introduces three major enhancements:</p>
+    <ul>
+      <li>Full coverage of all four extensions: complete implementation of Task-T, Negotiation-T, Notification-T, and Authorization-T;</li>
+      <li>Collaboration observability: multi-agent collaboration observability, with 10+ span attributes defined for A2A-T based on OpenTelemetry extensions;</li>
+      <li>Out-of-the-box templates: 15 built-in templates covering typical scenarios such as fault management, dedicated-line complaint handling, and RAN energy saving.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>Joint Innovation in Practice</h2>
+    <p>A2A-T has already been validated in practice with China Mobile in Guangdong, Fujian, and Henan, as well as with Vodafone Turkey and Orange Spain, achieving phased results:</p>
+    <ul>
+      <li>Dedicated-line complaint handling: task interaction accuracy increased to 95%, interaction automation for the complaint diagnosis process reached 90%, and the new feature rollout cycle was shortened to days;</li>
+      <li>RAN energy saving: lab validation showed A2A-T task interaction accuracy reached 93%, a 32% improvement over A2A; average negotiation rounds dropped from 1.47 in A2A to 1 in A2A-T.</li>
+    </ul>
+    <p>The keynote emphasized that A2A-T brings not only protocol extensions, but two paradigm shifts: first, relative to traditional integration, moving from syntax-level, rigid API integration to semantic-level collaboration and bidirectional autonomous negotiation optimization, reshaping integration and interaction models; second, relative to native A2A, moving from basic interoperability to telecom-grade deterministic collaboration.</p>
+  </div>
+
+  <div class="section">
+    <h2>Building the Open-Source Ecosystem to Accelerate Large-Scale AN L4 Commercialization</h2>
+    <p>The keynote concluded with a call to the industry: accelerate A2A-T from pilot applications to live-network commercial deployment, co-build the OpenAN open-source ecosystem, and jointly accelerate the large-scale commercialization of AN L4.</p>
+  </div>
+
+  <p class="footer-note">An LF Networking Candidate Project</p>
+</div>
+
+<script src="../components/navbar.js"></script>
+</body>
+</html>

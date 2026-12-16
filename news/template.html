@@ -9,10 +9,13 @@
 <meta name="description" content="One-sentence summary of this announcement.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Geist / Geist Mono drive the shared navbar; Bricolage Grotesque +
+     Instrument Sans drive the page body (news/theme-paper.css). -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="../src/images/openan-logo.png">
 <link rel="stylesheet" href="../components/navbar.css">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="theme-paper.css">
 </head>
 <body>
 <!-- NAVBAR COMPONENT — injected from components/navbar.html by components/navbar.js -->
@@ -31,6 +34,12 @@
   </noscript>
 </div>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="star" viewBox="0 0 100 100">
+    <polygon points="50,0 62.34,33.01 97.55,34.55 69.97,56.49 79.39,90.45 50,71 20.61,90.45 30.03,56.49 2.45,34.55 37.66,33.01"/>
+  </symbol>
+</svg>
+
 <div class="page">
   <nav class="breadcrumb" aria-label="Breadcrumb">
     <a href="../index.html">Home</a>
@@ -41,51 +50,147 @@
     <span class="breadcrumb-current" aria-current="page">HEADLINE</span>
   </nav>
 
-  <div class="page-head">
-    <!-- Headline. Optional: wrap a key phrase in <em> for the gradient emphasis,
-         e.g. "OpenAN A2A-T SDK <em>1.1.0 Released</em>" -->
-    <h1>HEADLINE <em>emphasis</em></h1>
-    <!-- Meta line: fixed prefix "News", then date (Month DD, YYYY) and author -->
-    <p class="subtitle">News &middot; September 14, 2026 &middot; by OpenAN</p>
-    <!-- Optional pills: category + tags. category-pill classes: release /
-         announcement / event / community (plain "News" if none apply).
-         Delete this block if the item has no category or tags. -->
-    <div class="news-pills">
-      <span class="category-pill">News</span>
-      <span class="news-tag">Tag One</span>
-      <span class="news-tag">Tag Two</span>
+  <!-- HERO — title area on the left, cover collage on the right.
+       Use class "hero hero--text" (and drop .collage) when the item has no
+       cover photo, and "hero hero--long" when the headline runs long. -->
+  <header class="hero">
+    <div class="hero-copy">
+      <!-- Eyebrow: short label above the headline (event name, release, org).
+           Delete if the item has none. -->
+      <p class="tag">Eyebrow label</p>
+      <!-- Headline. Wrap the key phrase in <mark> for the sun-yellow marker stroke. -->
+      <h1>HEADLINE with a <mark>key phrase</mark></h1>
+      <!-- Lede: 1–2 sentences that carry the news. -->
+      <p class="lede">One or two sentences stating what happened, where, and why it matters.</p>
+      <!-- Meta line: fixed prefix "News", then date (Month DD, YYYY) and author -->
+      <p class="subtitle">News &middot; September 14, 2026 &middot; by OpenAN</p>
+      <!-- Optional pills: category + tags. category-pill classes: release /
+           announcement / event / community (plain "News" if none apply).
+           Delete this block if the item has no category or tags. -->
+      <div class="news-pills">
+        <span class="category-pill announcement">Announcement</span>
+        <span class="news-tag">Tag One</span>
+        <span class="news-tag">Tag Two</span>
+      </div>
     </div>
-  </div>
+
+    <!-- Cover collage: print--a is the main photo, print--b an optional square
+         detail, .seal an optional rotating badge (edit the textPath text).
+         Replace the placeholder images; delete the parts you do not need. -->
+    <div class="collage">
+      <figure class="print print--a">
+        <img src="../src/images/news/covers/sdk-release.jpg" width="1600" height="1067" alt="Describe the cover photo">
+      </figure>
+      <figure class="print print--b">
+        <img src="../src/images/news/contents/innovate-asia-oda-canvas-demo.png" width="1200" height="1200" alt="Describe the detail photo">
+      </figure>
+      <svg class="seal" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+        <defs>
+          <path id="seal-ring" d="M100,100 m-68,0 a68,68 0 1,1 136,0 a68,68 0 1,1 -136,0"/>
+        </defs>
+        <circle cx="100" cy="100" r="97" fill="#ffc940"/>
+        <text font-family="Bricolage Grotesque, sans-serif" font-size="14.5" font-weight="700" fill="#0b246b" letter-spacing="1.4">
+          <textPath href="#seal-ring">OPENAN &#9733; EVENT NAME 2026 &#9733; CITY</textPath>
+        </text>
+        <use href="#star" x="64" y="64" width="72" height="72" fill="#0b246b"/>
+      </svg>
+    </div>
+  </header>
 
   <!-- TODO(4/5): body content — free-form HTML inside .section cards.
-       Available building blocks (see news/styles.css):
-         .section            card with ▸-prefixed h2 heading
-         .highlight          accent callout block
-         .metric-grid/.metric  label/value stat cards
-         .arch-image         full-width rounded image
-       Images may be placed anywhere: put custom images in
-       src/images/news/contents/ (parallel to covers/, see ADR-016) and reference
-       as <img class="arch-image" src="../src/images/news/contents/FILE.png" alt="...">
-       Page-specific styles go in a <style> block in <head> (see
-       best-practices/usecase.html for a precedent). -->
+       Available building blocks (see news/theme-paper.css):
+         .hero / .hero--text     title area with optional cover collage
+         .hero--long             smaller headline size for long titles
+         .tag                    tilted eyebrow label above the headline
+         .lede                   lead paragraph in the hero
+         .section                white card, h2 gets a star marker
+         .track / .track-head    big group heading above several sections
+         .chip / .chip--sun      pill label (ink / sun-yellow)
+         .print / .prints        photo prints; add .print--portrait for
+                                  portrait photos (3:4 frame)
+         .arch-image             single full-width photo in print framing
+         .metric-grid/.metric    label/value stat cards
+         .highlight              sun-yellow callout block
+         .band + .wave           closing ink band with a wave on top
+         .footer-note            small closing line
+       Only the hero collage prints are tilted; content images stay level.
+       Images: put custom images in src/images/news/contents/ (parallel to
+       covers/, see ADR-016) and reference them as
+       <img src="../src/images/news/contents/FILE.png" alt="..."> inside a
+       <figure class="print">. Page-specific styles go in a <style> block in
+       <head>. -->
   <div class="section">
-    <h2>Section Heading</h2>
-    <p>First paragraph of the announcement.</p>
+    <p>First paragraph of the announcement — the lede can also live here when the hero has no cover.</p>
     <p>Second paragraph. External links: <a href="https://github.com/project-openan" target="_blank" rel="noopener">GitHub</a>.</p>
   </div>
 
   <div class="section">
-    <h2>Another Section (optional)</h2>
+    <h2>Section Heading</h2>
+    <p>A paragraph introducing the section.</p>
     <ul>
       <li>Bullet point one</li>
       <li>Bullet point two</li>
     </ul>
+    <div class="highlight">A callout for the one number or quote that should stand out.</div>
   </div>
 
+  <div class="section">
+    <h2>Photos and Numbers</h2>
+    <div class="prints">
+      <figure class="print"><img src="../src/images/news/contents/ONES-Invitation-Letter.jpg" width="1200" height="800" alt="Describe the photo"></figure>
+      <figure class="print"><img src="../src/images/news/contents/innovate-asia-oda-canvas-demo.png" width="1200" height="800" alt="Describe the photo"></figure>
+    </div>
+    <div class="metric-grid" style="margin-top:24px;">
+      <div class="metric"><div class="label">Metric label</div><div class="value">95%</div></div>
+      <div class="metric"><div class="label">Metric label</div><div class="value">1.2&times;</div></div>
+      <div class="metric"><div class="label">Metric label</div><div class="value">15</div></div>
+    </div>
+  </div>
+
+  <!-- Optional group heading: use .track when a page has two or more groups
+       of sections. -->
+  <section class="track">
+    <div class="track-head">
+      <h2>Group Heading</h2>
+      <p>One sentence describing what the sections below cover.</p>
+    </div>
+
+    <div class="section">
+      <h2>Section in a Group</h2>
+      <p>Content for the first item of the group.</p>
+      <p><span class="chip">Label</span> <span class="chip chip--sun">Label</span></p>
+    </div>
+
+    <div class="section">
+      <h2>Another Section in the Group</h2>
+      <p>Content for the second item of the group.</p>
+    </div>
+  </section>
+
+  <!-- Optional closing band: dark ink block, wave on top. -->
+  <section class="band">
+    <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0,34 C180,62 360,4 540,30 S900,62 1080,30 S1320,4 1440,26 V60 H0 Z" fill="#0b246b"/>
+    </svg>
+    <div class="band-body">
+      <div>
+        <h2>Closing Band</h2>
+        <p>Use this for the "About …" or "What this means" wrap-up: a short paragraph in the ink block.</p>
+        <p>Links inside the band are sun-yellow: <a href="https://project-openan.github.io" target="_blank" rel="noopener">project website</a>.</p>
+      </div>
+      <figure class="print">
+        <img src="../src/images/news/contents/ONES-Invitation.png" width="1200" height="800" alt="Describe the photo">
+      </figure>
+    </div>
+  </section>
+
+  <p class="footer-note">An LF Networking Candidate Project</p>
   <!-- TODO(5/5): after saving this page, insert the card at the TOP of the
        list in ../news.html (copy an existing <a class="news-card"> block).
        Card image defaults to ../src/images/default-news-profile.svg from the
-       list page; to use a custom cover, reference it in the card img src. -->
+       list page; to use a custom cover, reference it in the card img src and
+       add class="cover-fill" for photos (portrait ones especially) so they
+       fill the 16:10 frame instead of being letterboxed. -->
 </div>
 
 <script src="../components/navbar.js"></script>
