@@ -143,6 +143,7 @@
   /* Left column: cover image + small date badge below */
   .news-media { min-width: 0; }
   .news-cover {
+    position: relative;
     width: 100%;
     aspect-ratio: 16 / 10;
     background: rgba(26,168,226,0.06);
@@ -153,10 +154,23 @@
     overflow: hidden;
   }
   .news-cover img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: contain;
     padding: 14px;
+  }
+  /* photo covers that should fill the 16:10 frame instead of being letterboxed
+     (portrait photos such as a speaker at a podium) */
+  .news-cover img.cover-fill {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+    padding: 0;
   }
   .news-date {
     margin-top: 10px;
@@ -374,6 +388,28 @@
   <!-- NEWS LIST — newest first; add new cards at the top -->
   <div class="news-list">
 
+    <a href="news/2026-12-10-a2a-t-one-summit-keynote.html" class="news-card">
+      <div class="news-media">
+        <div class="news-cover">
+          <img class="cover-fill" src="src/images/news/covers/a2a-t-one-summit-keynote.jpg" alt="Yonglong Wang delivering the A2A-T keynote at ONE Summit Japan">
+        </div>
+        <div class="news-date"><strong>10</strong>Dec 2026</div>
+      </div>
+      <div class="news-body">
+        <div class="news-meta">
+          <span class="category-pill event">Event</span>
+          <span class="news-author">by OpenAN</span>
+        </div>
+        <h3>A2A-T: From Standard to Open Source, Accelerating AN L4 Multi-Agent Collaboration</h3>
+        <div class="news-tags">
+          <span>A2A-T</span>
+          <span>ONE Summit</span>
+          <span>AN L4</span>
+        </div>
+      </div>
+      <span class="news-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+    </a>
+
     <a href="news/2026-12-11-openan-awards-presented.html" class="news-card">
       <div class="news-media">
         <div class="news-cover">
@@ -386,7 +422,7 @@
           <span class="category-pill community">Community</span>
           <span class="news-author">by OpenAN</span>
         </div>
-        <h3>The 2026 OpenAN Awards Have Been Presented</h3>
+        <h3>OpenAN Annual Award 2026 Have been Presented</h3>
         <div class="news-tags">
           <span>Awards</span>
           <span>ONE Summit</span>
