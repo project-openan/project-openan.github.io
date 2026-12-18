@@ -3,47 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>News — OpenAN White Paper: An Open Source Framework for Telecom Agent Collaboration toward Autonomous Networks Level 4 | OpenAN</title>
-<meta name="description" content="LF Networking has published the OpenAN white paper, outlining how OpenAN accelerates Level 4 Autonomous Networks through agentic AI, its reference architecture, core components, 2027 roadmap, and real-world use cases.">
+<title>News — OpenAN Technical White Paper: An Open Source Framework for Telecom Agent Collaboration toward Autonomous Networks Level 4 | OpenAN</title>
+<meta name="description" content="LF Networking has published the OpenAN technical white paper, outlining how OpenAN accelerates Level 4 Autonomous Networks through agentic AI, its reference architecture, core components, 2027 roadmap, and real-world use cases.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="../src/images/openan-logo.png">
 <link rel="stylesheet" href="../components/navbar.css">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="theme-paper.css">
+<link rel="stylesheet" href="theme-site.css">
 <style>
-  .hero .print--a img { aspect-ratio: 16 / 10; }
+  /* white paper cover: portrait, shown in full */
+  .hero .print--a img { aspect-ratio: 811 / 1104; }
+  /* no second print in the collage, so no room is reserved for it */
+  .collage { padding-bottom: 0; }
   .whitepaper-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
     margin-top: 20px;
   }
-  .section .whitepaper-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 11px 18px;
-    border-radius: 999px;
-    font-family: var(--face-display);
-    font-weight: 700;
-    font-size: .9rem;
-    line-height: 1.2;
-    color: var(--ink);
-    background: var(--white);
-    border: 1.5px solid var(--ink);
-    text-decoration: none;
-    transition: transform .2s, box-shadow .2s;
-  }
-  .section .whitepaper-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow);
-    text-decoration: none;
-  }
-  .section .whitepaper-btn.primary {
-    background: var(--sun);
-  }
+  /* site buttons (navbar.css) inside a section card: beat the .section a link style */
+  .section a.btn { text-decoration: none; }
+  .section a.btn-primary,
+  .section a.btn-primary:hover { color: var(--void); }
+  .section a.btn-ghost { color: var(--text); }
+  .section a.btn-ghost:hover { color: var(--signal); }
 </style>
 </head>
 <body>
@@ -63,54 +48,38 @@
   </noscript>
 </div>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="star" viewBox="0 0 100 100">
-    <polygon points="50,0 62.34,33.01 97.55,34.55 69.97,56.49 79.39,90.45 50,71 20.61,90.45 30.03,56.49 2.45,34.55 37.66,33.01"/>
-  </symbol>
-</svg>
-
 <div class="page">
   <nav class="breadcrumb" aria-label="Breadcrumb">
     <a href="../index.html">Home</a>
     <span class="breadcrumb-sep" aria-hidden="true">/</span>
     <a href="../news.html">News</a>
     <span class="breadcrumb-sep" aria-hidden="true">/</span>
-    <span class="breadcrumb-current" aria-current="page">OpenAN White Paper: An Open Source Framework for Telecom Agent Collaboration toward Autonomous Networks Level 4</span>
+    <span class="breadcrumb-current" aria-current="page">OpenAN Technical White Paper: An Open Source Framework for Telecom Agent Collaboration toward Autonomous Networks Level 4</span>
   </nav>
 
   <header class="hero hero--long">
     <div class="hero-copy">
-      <p class="tag">White Paper</p>
-      <h1>OpenAN White Paper: An Open Source Framework for Telecom Agent Collaboration toward <mark>Autonomous Networks Level 4</mark></h1>
-      <p class="lede">LF Networking has published the OpenAN white paper exploring how OpenAN is accelerating the large-scale deployment of Level 4 Autonomous Networks (AN L4) through agentic AI.</p>
+      <p class="tag">Technical White Paper</p>
+      <h1>OpenAN Technical White Paper: An Open Source Framework for Telecom Agent Collaboration toward <mark>Autonomous Networks Level 4</mark></h1>
+      <p class="lede">LF Networking has published the OpenAN technical white paper exploring how OpenAN is accelerating the large-scale deployment of Level 4 Autonomous Networks (AN L4) through agentic AI.</p>
       <p class="subtitle">News &middot; December 17, 2026 &middot; by LFN</p>
       <div class="news-pills">
         <span class="category-pill">News</span>
-        <span class="news-tag">White Paper</span>
+        <span class="news-tag">Technical White Paper</span>
         <span class="news-tag">LFN</span>
         <span class="news-tag">Autonomous Networks</span>
       </div>
     </div>
 
     <div class="collage">
-      <figure class="print print--a">
-        <img src="../src/images/news/covers/openan-white-paper-2026.png" width="811" height="507" alt="OpenAN White Paper cover from LF Networking, the Linux Foundation, and OpenAN">
+      <figure class="print print--a print--portrait">
+        <img src="../src/images/news/covers/openan-technical-white-paper-2026-cover.png" width="811" height="1104" alt="Cover of the OpenAN Technical White Paper, published by Linux Foundation Networking in December 2026">
       </figure>
-      <svg class="seal" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-        <defs>
-          <path id="seal-ring" d="M100,100 m-68,0 a68,68 0 1,1 136,0 a68,68 0 1,1 -136,0"/>
-        </defs>
-        <circle cx="100" cy="100" r="97" fill="#ffc940"/>
-        <text font-family="Bricolage Grotesque, sans-serif" font-size="14.5" font-weight="700" fill="#0b246b" letter-spacing="1.4">
-          <textPath href="#seal-ring">WHITE PAPER 2026 &#9733; OPENAN &#9733; LFN</textPath>
-        </text>
-        <use href="#star" x="64" y="64" width="72" height="72" fill="#0b246b"/>
-      </svg>
     </div>
   </header>
 
   <div class="section">
-    <p>LF Networking has published a new white paper, <strong>OpenAN White Paper: An Open Source Framework for Telecom Agent Collaboration toward Autonomous Networks Level 4</strong>, exploring how OpenAN is accelerating the large-scale deployment of Level 4 Autonomous Networks (AN L4) through agentic AI.</p>
+    <p>LF Networking has published a new technical white paper, <strong>OpenAN Technical White Paper: An Open Source Framework for Telecom Agent Collaboration toward Autonomous Networks Level 4</strong>, exploring how OpenAN is accelerating the large-scale deployment of Level 4 Autonomous Networks (AN L4) through agentic AI.</p>
     <p>The paper outlines OpenAN's vision, reference architecture, core technical components, and 2027 roadmap, with an emphasis on secure, trustworthy, and interoperable multi-agent collaboration across network domains, layers, and vendors.</p>
   </div>
 
@@ -129,10 +98,10 @@
 
   <div class="section">
     <h2>Read and Download</h2>
-    <p>The white paper is available from LF Networking. Read the full announcement on LF Networking or download the PDF.</p>
+    <p>The technical white paper is available from LF Networking. Read the full announcement on LF Networking or download the PDF.</p>
     <div class="whitepaper-actions">
-      <a class="whitepaper-btn primary" href="https://lfnetworking.org/openan-an-open-source-framework-for-telecom-agent-collaboration-toward-autonomous-networks-level-4/" target="_blank" rel="noopener">Read on LF Networking &#8599;</a>
-      <a class="whitepaper-btn" href="https://lfnetworking.org/wp-content/uploads/sites/7/2026/12/OpenAN-Technical-white-paper-2026-V1.0.pdf" target="_blank" rel="noopener">Download White Paper (PDF) &#8599;</a>
+      <a class="btn btn-primary" href="https://lfnetworking.org/openan-an-open-source-framework-for-telecom-agent-collaboration-toward-autonomous-networks-level-4/" target="_blank" rel="noopener">Read on LF Networking &#8599;</a>
+      <a class="btn btn-ghost" href="https://lfnetworking.org/wp-content/uploads/sites/7/2026/12/OpenAN-Technical-white-paper-2026-V1.0.pdf" target="_blank" rel="noopener">Download Technical White Paper (PDF) &#8599;</a>
     </div>
   </div>
 

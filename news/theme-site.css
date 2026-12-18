@@ -1,0 +1,307 @@
+/* ============================================================
+   News detail pages — OpenAN site theme layer (navy + blue/white).
+
+   Loaded AFTER styles.css (and after components/navbar.css), so it
+   only needs to add what those files do not provide.
+
+   What it keeps: the dark site canvas painted by styles.css (navy
+   background, blue grid, radial glow), the shared navbar component
+   with its default colours, and the .page / .section / .metric /
+   .highlight / .arch-image / breadcrumb building blocks.
+
+   What it adds: the news building blocks (hero with cover collage,
+   eyebrow label, gradient headline emphasis, photo prints, rotating
+   star seal, section groups, closing band) — all recoloured to the
+   palette every other page of the site uses (white text on navy,
+   OpenAN blue accents) and typeset in Geist / Geist Mono.
+
+   Palette tokens (--void / --surface / --border / --text* /
+   --signal*) are the ones defined in styles.css; pages never
+   hard-code colours.
+   ============================================================ */
+
+:root {
+  /* styles.css has no --deep; the closing band uses the same navy
+     as index.html / news.html */
+  --deep: #1a2b8c;
+}
+
+/* ---------- PAGE CANVAS ----------
+   styles.css already paints the site background and sets Geist as
+   the body face; only the reading rhythm is tuned here. */
+body {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* the width/height attributes on <img> must not become a fixed CSS height */
+img { height: auto; }
+
+/* ---------- HERO (title area + cover collage) ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+  margin-bottom: clamp(40px, 6vh, 72px);
+}
+.hero--text { grid-template-columns: minmax(0, 1fr); }
+.hero--text .hero-copy { max-width: 62ch; }
+/* long headlines (more than ~4 words per line): step the size down */
+.hero.hero--long h1 { font-size: clamp(1.9rem, 3.4vw, 2.9rem); line-height: 1.08; }
+
+/* eyebrow — the site "kicker": mono, uppercase, blue, leading rule */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+.tag::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: var(--signal);
+}
+
+.page-head h1,
+.hero h1 {
+  margin: clamp(16px, 2.5vh, 24px) 0 0;
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(2.2rem, 4.6vw, 3.8rem);
+  line-height: 1.06;
+  letter-spacing: -.03em;
+  color: var(--text);
+}
+/* <em> (legacy) and <mark> both render as the site gradient emphasis */
+.page-head h1 em,
+.hero h1 em,
+.hero h1 mark {
+  font-style: normal;
+  font-weight: 500;
+  color: transparent;
+  background: linear-gradient(120deg, var(--signal), var(--signal-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding: 0;
+}
+
+.lede {
+  margin-top: clamp(18px, 2.5vh, 24px);
+  max-width: 46ch;
+  font-size: clamp(1.05rem, 1.3vw, 1.18rem);
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+.page-head .subtitle,
+.hero .subtitle {
+  margin-top: 18px;
+  font-family: var(--mono);
+  font-size: .78rem;
+  letter-spacing: .03em;
+  color: var(--text-muted);
+}
+
+/* ---------- NEWS META PILLS ----------
+   styles.css provides the pill shape and the plain "News" pill;
+   only the category colours are re-pointed to blue/white. */
+.category-pill.release      { color: var(--signal-2); border-color: rgba(79, 195, 247, .25); background: rgba(79, 195, 247, .08); }
+.category-pill.announcement { color: var(--void); border-color: var(--signal); background: var(--signal); }
+.category-pill.event        { color: var(--text); border-color: var(--border-strong); background: rgba(255, 255, 255, .06); }
+.category-pill.community    { color: var(--text); border-color: rgba(26, 168, 226, .45); background: transparent; }
+
+/* ---------- PHOTO PRINTS ---------- */
+.print {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px -26px rgba(26, 168, 226, .45);
+  transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s, border-color .35s;
+}
+.print img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+/* portrait photos (a speaker at a podium, a trophy): keep a 3:4 frame */
+.print--portrait img { aspect-ratio: 3 / 4; }
+.print:hover {
+  transform: translateY(-4px);
+  border-color: rgba(26, 168, 226, .45);
+  box-shadow: 0 24px 48px -24px rgba(26, 168, 226, .55);
+}
+
+.prints { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; }
+.prints .print:hover { transform: translateY(-4px); }
+
+/* Hero collage: the small print overlaps the main cover like a photo laid
+   on top of another; every image stays level, content images (.prints,
+   .arch-image, .band-body .print) are plain frames. */
+.collage { position: relative; padding-bottom: clamp(48px, 7vw, 96px); }
+.collage .print--a { width: 92%; margin-left: 4%; }
+.collage .print--a.print--portrait { width: 74%; margin-left: 13%; }
+.collage .print--b { position: absolute; left: 0; bottom: 0; width: 34%; }
+.collage .print--b img { aspect-ratio: 1; }
+
+/* rotating star seal — blue disc, navy type, like the site's primary button */
+.seal {
+  position: absolute;
+  top: -44px;
+  right: 0;
+  width: clamp(88px, 9vw, 112px);
+  height: auto;
+  animation: spin 42s linear infinite;
+}
+.seal-disc { fill: var(--signal); }
+.seal-text {
+  font-family: var(--display);
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  fill: var(--void);
+}
+.seal-star { fill: var(--void); }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* legacy cover image: same framing, no tilt */
+.arch-image {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: transform .35s cubic-bezier(.2, .7, .2, 1), border-color .35s;
+}
+.arch-image:hover { transform: translateY(-4px); border-color: rgba(26, 168, 226, .45); }
+
+/* ---------- SECTION CARDS ----------
+   The card itself comes from styles.css (surface, 1px border, 14px
+   radius); only the reading sizes are tuned. */
+.section h2,
+.band-body h2 {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  line-height: 1.2;
+  letter-spacing: -.015em;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+.section h2::before,
+.band-body h2::before { content: "▸ "; color: var(--signal); }
+.section h3 {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 1.1rem;
+  letter-spacing: -.01em;
+  color: var(--text);
+  margin: 22px 0 10px;
+}
+.section p,
+.section li {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.section ul li::marker { color: var(--signal); }
+.section ol li::marker { color: var(--signal); font-family: var(--mono); }
+.section strong { color: var(--text); }
+.section a {
+  color: var(--signal-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(79, 195, 247, .35);
+  transition: text-decoration-color .2s;
+}
+.section a:hover { text-decoration-color: var(--signal-2); }
+
+/* ---------- TRACK (group heading above several sections) ----------
+   A page-level heading, so it follows the site's section-head style
+   (light display weight, no marker) rather than the card heading. */
+.track { margin: clamp(40px, 6vh, 64px) 0 20px; }
+.track-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 28px;
+  margin-bottom: 20px;
+}
+.track-head h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  line-height: 1.06;
+  letter-spacing: -.025em;
+  color: var(--text);
+}
+.track-head p { color: var(--text-muted); max-width: 46ch; }
+
+.chip {
+  display: inline-block;
+  padding: .35em .85em;
+  border-radius: 999px;
+  background: rgba(26, 168, 226, .1);
+  border: 1px solid rgba(26, 168, 226, .25);
+  color: var(--signal);
+  font-family: var(--mono);
+  font-size: .72rem;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+/* solid blue variant */
+.chip--solid { background: var(--signal); border-color: var(--signal); color: var(--void); }
+
+/* ---------- HIGHLIGHT (styles.css blue callout, brighter text) ---------- */
+.highlight {
+  background: rgba(26, 168, 226, .08);
+  border: 1px solid rgba(26, 168, 226, .2);
+  color: var(--text);
+  border-radius: 10px;
+}
+
+/* ---------- CLOSING BAND (navy block with a wave on top) ---------- */
+.band { margin-top: clamp(48px, 7vh, 80px); }
+.wave { display: block; width: 100%; height: clamp(24px, 3.5vw, 48px); }
+.wave path { fill: var(--deep); }
+.band-body {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+  background: linear-gradient(180deg, var(--deep) 0%, var(--surface) 100%);
+  border-radius: 0 0 18px 18px;
+  padding: clamp(28px, 4.5vw, 48px);
+}
+.band-body p { color: color-mix(in srgb, var(--text) 84%, transparent); max-width: 58ch; }
+.band-body p + p { margin-top: 16px; }
+.band-body a { color: var(--signal-2); text-decoration-color: rgba(79, 195, 247, .5); }
+.band-body a:hover { text-decoration-color: var(--signal-2); }
+.band-body .print { border-color: rgba(255, 255, 255, .16); box-shadow: 0 18px 40px -24px rgba(3, 12, 44, .8); }
+.band-body .print:hover { transform: translateY(-4px); }
+
+/* ---------- ENTRANCE ---------- */
+@keyframes rise {
+  from { opacity: 0; translate: 0 18px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+.hero-copy > *, .collage > * { animation: rise .7s cubic-bezier(.2, .7, .2, 1) backwards; }
+.hero-copy > :nth-child(2) { animation-delay: .08s; }
+.hero-copy > :nth-child(3) { animation-delay: .16s; }
+.hero-copy > :nth-child(4) { animation-delay: .24s; }
+.collage > .print--a { animation-delay: .1s; }
+.collage > .print--b { animation-delay: .22s; }
+.collage > .seal { animation: spin 42s linear infinite, rise .7s .3s cubic-bezier(.2, .7, .2, 1) backwards; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .collage { width: min(100%, 520px); margin: 56px auto 0; }
+  .band-body { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .collage .print--a { width: 94%; margin-left: 3%; }
+  .collage .print--b { width: 40%; }
+}
