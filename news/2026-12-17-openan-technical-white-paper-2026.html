@@ -13,9 +13,10 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="theme-site.css">
 <style>
-  .hero .print--a img { aspect-ratio: 16 / 10; }
-  /* the longer seal text needs a slightly smaller size to fit the ring */
-  .seal-text { font-size: 13px; letter-spacing: 1px; }
+  /* white paper cover: portrait, shown in full */
+  .hero .print--a img { aspect-ratio: 811 / 1104; }
+  /* no second print in the collage, so no room is reserved for it */
+  .collage { padding-bottom: 0; }
   .whitepaper-actions {
     display: flex;
     flex-wrap: wrap;
@@ -47,12 +48,6 @@
   </noscript>
 </div>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="star" viewBox="0 0 100 100">
-    <polygon points="50,0 62.34,33.01 97.55,34.55 69.97,56.49 79.39,90.45 50,71 20.61,90.45 30.03,56.49 2.45,34.55 37.66,33.01"/>
-  </symbol>
-</svg>
-
 <div class="page">
   <nav class="breadcrumb" aria-label="Breadcrumb">
     <a href="../index.html">Home</a>
@@ -77,19 +72,9 @@
     </div>
 
     <div class="collage">
-      <figure class="print print--a">
-        <img src="../src/images/news/covers/openan-white-paper-2026.png" width="811" height="507" alt="OpenAN Technical White Paper cover from LF Networking, the Linux Foundation, and OpenAN">
+      <figure class="print print--a print--portrait">
+        <img src="../src/images/news/covers/openan-technical-white-paper-2026-cover.png" width="811" height="1104" alt="Cover of the OpenAN Technical White Paper, published by Linux Foundation Networking in December 2026">
       </figure>
-      <svg class="seal" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-        <defs>
-          <path id="seal-ring" d="M100,100 m-68,0 a68,68 0 1,1 136,0 a68,68 0 1,1 -136,0"/>
-        </defs>
-        <circle class="seal-disc" cx="100" cy="100" r="97"/>
-        <text class="seal-text">
-          <textPath href="#seal-ring">TECHNICAL WHITE PAPER 2026 &#9733; OPENAN &#9733; LFN</textPath>
-        </text>
-        <use class="seal-star" href="#star" x="64" y="64" width="72" height="72"/>
-      </svg>
     </div>
   </header>
 
