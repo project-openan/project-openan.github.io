@@ -9,13 +9,14 @@
 <meta name="description" content="One-sentence summary of this announcement.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Geist / Geist Mono drive the shared navbar; Bricolage Grotesque +
-     Instrument Sans drive the page body (news/theme-paper.css). -->
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<!-- Geist / Geist Mono — the same two families as every other page of
+     the site (index.html, news.html). The look comes from
+     news/styles.css + news/theme-site.css. -->
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="../src/images/openan-logo.png">
 <link rel="stylesheet" href="../components/navbar.css">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="theme-paper.css">
+<link rel="stylesheet" href="theme-site.css">
 </head>
 <body>
 <!-- NAVBAR COMPONENT — injected from components/navbar.html by components/navbar.js -->
@@ -58,7 +59,7 @@
       <!-- Eyebrow: short label above the headline (event name, release, org).
            Delete if the item has none. -->
       <p class="tag">Eyebrow label</p>
-      <!-- Headline. Wrap the key phrase in <mark> for the sun-yellow marker stroke. -->
+      <!-- Headline. Wrap the key phrase in <mark> for the blue gradient emphasis. -->
       <h1>HEADLINE with a <mark>key phrase</mark></h1>
       <!-- Lede: 1–2 sentences that carry the news. -->
       <p class="lede">One or two sentences stating what happened, where, and why it matters.</p>
@@ -88,32 +89,32 @@
         <defs>
           <path id="seal-ring" d="M100,100 m-68,0 a68,68 0 1,1 136,0 a68,68 0 1,1 -136,0"/>
         </defs>
-        <circle cx="100" cy="100" r="97" fill="#ffc940"/>
-        <text font-family="Bricolage Grotesque, sans-serif" font-size="14.5" font-weight="700" fill="#0b246b" letter-spacing="1.4">
+        <circle class="seal-disc" cx="100" cy="100" r="97"/>
+        <text class="seal-text">
           <textPath href="#seal-ring">OPENAN &#9733; EVENT NAME 2026 &#9733; CITY</textPath>
         </text>
-        <use href="#star" x="64" y="64" width="72" height="72" fill="#0b246b"/>
+        <use class="seal-star" href="#star" x="64" y="64" width="72" height="72"/>
       </svg>
     </div>
   </header>
 
   <!-- TODO(4/5): body content — free-form HTML inside .section cards.
-       Available building blocks (see news/theme-paper.css):
+       Available building blocks (see news/theme-site.css):
          .hero / .hero--text     title area with optional cover collage
          .hero--long             smaller headline size for long titles
-         .tag                    tilted eyebrow label above the headline
+         .tag                    eyebrow label above the headline
          .lede                   lead paragraph in the hero
-         .section                white card, h2 gets a star marker
+         .section                navy card, h2 gets a blue ▸ marker
          .track / .track-head    big group heading above several sections
-         .chip / .chip--sun      pill label (ink / sun-yellow)
-         .print / .prints        photo prints; add .print--portrait for
+         .chip / .chip--solid    pill label (outlined / solid blue)
+         .print / .prints        photo frames; add .print--portrait for
                                   portrait photos (3:4 frame)
          .arch-image             single full-width photo in print framing
          .metric-grid/.metric    label/value stat cards
-         .highlight              sun-yellow callout block
-         .band + .wave           closing ink band with a wave on top
+         .highlight              blue callout block
+         .band + .wave           closing navy band with a wave on top
          .footer-note            small closing line
-       Only the hero collage prints are tilted; content images stay level.
+       Only the hero collage has an overlapping second print; every image stays level.
        Images: put custom images in src/images/news/contents/ (parallel to
        covers/, see ADR-016) and reference them as
        <img src="../src/images/news/contents/FILE.png" alt="..."> inside a
@@ -158,7 +159,7 @@
     <div class="section">
       <h2>Section in a Group</h2>
       <p>Content for the first item of the group.</p>
-      <p><span class="chip">Label</span> <span class="chip chip--sun">Label</span></p>
+      <p><span class="chip">Label</span> <span class="chip chip--solid">Label</span></p>
     </div>
 
     <div class="section">
@@ -167,16 +168,16 @@
     </div>
   </section>
 
-  <!-- Optional closing band: dark ink block, wave on top. -->
+  <!-- Optional closing band: navy block, wave on top. -->
   <section class="band">
     <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path d="M0,34 C180,62 360,4 540,30 S900,62 1080,30 S1320,4 1440,26 V60 H0 Z" fill="#0b246b"/>
+      <path d="M0,34 C180,62 360,4 540,30 S900,62 1080,30 S1320,4 1440,26 V60 H0 Z"/>
     </svg>
     <div class="band-body">
       <div>
         <h2>Closing Band</h2>
-        <p>Use this for the "About …" or "What this means" wrap-up: a short paragraph in the ink block.</p>
-        <p>Links inside the band are sun-yellow: <a href="https://project-openan.github.io" target="_blank" rel="noopener">project website</a>.</p>
+        <p>Use this for the "About …" or "What this means" wrap-up: a short paragraph in the navy block.</p>
+        <p>Links inside the band are sky blue: <a href="https://project-openan.github.io" target="_blank" rel="noopener">project website</a>.</p>
       </div>
       <figure class="print">
         <img src="../src/images/news/contents/ONES-Invitation.png" width="1200" height="800" alt="Describe the photo">

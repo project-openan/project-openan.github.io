@@ -30,10 +30,14 @@ Base the file on `news/template.html` and fill the five `TODO(n/5)` markers.
 5. Body — one `.section` card per idea: optional `h2` (star marker), paragraphs, lists, `.prints`, `.metric-grid`, `.highlight`. Use `.track` / `.track-head` when the page has two or more groups of sections.
 6. Optional closing `.band` (wave + ink block) for an "About …" / "What this means" wrap-up, then `.footer-note`.
 
+## Template flexibility
+
+`news/template.html` is a starting point, not a form to fill in. Every news item may adapt the layout and the styling a little to fit its own content: add, remove or reorder sections, pick another hero variant (`hero--text`, `hero--long`), drop the collage, the second print or the seal, and add a small page-scoped `<style>` block for one-off needs. What stays fixed is the site theme (navy canvas, Geist type, blue/white palette tokens from `news/theme-site.css`), the breadcrumb / `<title>` / meta description conventions, and the `news.html` card sync.
+
 ## Style rules
 
 - Use the theme's building blocks only; never hard-code colours — the palette tokens (`--paper`, `--ink`, `--sun`, `--aqua`) live in `news/theme-paper.css`. Page-specific CSS goes in a `<style>` block in `<head>`.
-- **Tilt only the hero collage prints.** Content images (`.prints`, `.arch-image`, `.band-body .print`) stay level.
+- **Keep every image level.** The hero collage may overlap a small print on the main cover; content images (`.prints`, `.arch-image`, `.band-body .print`) are plain frames.
 - Portrait photos (speaker at a podium, trophy) get `print--portrait` so they keep a 3:4 frame instead of being cropped to 3:2.
 - Every `<img>` needs `width`/`height` attributes and a descriptive `alt`.
 - Target ~150–300 words of body copy for announcements; longer for keynotes or release notes. Marketing-flavored but factual: never fabricate quotes, numbers, or "first/largest" claims.
