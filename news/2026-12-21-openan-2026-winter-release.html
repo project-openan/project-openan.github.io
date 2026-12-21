@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>News — OpenAN 2026 Winter Release | OpenAN</title>
+<meta name="description" content="The OpenAN 2026 Winter Release ships ten modules — six new components including the Knowledge Service, Workflow Execution Engine SDKs, Unified Portal and Observation Center, plus enhancements to the Registry Center, Orchestration Center and A2A-T SDK.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../src/images/openan-logo.png">
+<link rel="stylesheet" href="../components/navbar.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="theme-site.css">
+<style>
+  /* cover artwork: 16:10, shown without cropping; no second print in the collage */
+  .hero .print--a img { aspect-ratio: 16 / 10; }
+  .collage { padding-bottom: 0; }
+  /* wordmark in the headline follows the logo: "Open" plain, "AN" in signal blue */
+  .hero h1 .wordmark-an { color: var(--signal); }
+
+  /* the lede doubles as the eye-catcher: big figures + the gradient phrase */
+  .lede .num {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.5em;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    vertical-align: -0.05em;
+  }
+  .lede mark {
+    font-weight: 500;
+    color: transparent;
+    background: linear-gradient(120deg, var(--signal), var(--signal-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  /* the four roles stay white so the ladder reads at a glance */
+  .lede b {
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  /* break the headline between "OpenAN 2026" and "Winter Release", not inside the mark */
+  .hero h1 mark { white-space: nowrap; }
+  /* narrow screens: let the emphasised phrase wrap instead of widening the grid column */
+  @media (max-width: 560px) {
+    .hero h1 mark { white-space: normal; }
+  }
+
+  /* release table links: site buttons (navbar.css) inside a section card */
+  .section a.btn { text-decoration: none; }
+  .section a.btn-primary,
+  .section a.btn-primary:hover { color: var(--void); }
+  .section a.btn-ghost { color: var(--text); }
+  .section a.btn-ghost:hover { color: var(--signal); }
+
+  /* release table: type / component / version / release / user guide */
+  .release-table-wrap {
+    overflow-x: auto;
+    margin: 22px 0 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .release-table {
+    width: 100%;
+    min-width: 820px;
+    border-collapse: collapse;
+    text-align: left;
+  }
+  .release-table th {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 0 16px 12px;
+    border-bottom: 1px solid var(--border-strong);
+    white-space: nowrap;
+  }
+  .release-table td {
+    padding: 15px 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+    vertical-align: middle;
+  }
+  .release-table th:first-child,
+  .release-table td:first-child { padding-left: 0; }
+  .release-table th:last-child,
+  .release-table td:last-child { padding-right: 0; }
+  .release-table tbody tr { transition: background 0.2s; }
+  .release-table tbody tr:hover { background: rgba(26,168,226,0.06); }
+  .release-table tbody tr:last-child td { border-bottom: 0; }
+  .release-table .cell-type {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--text-dim);
+  }
+  .release-table .cell-type.is-new { color: var(--signal-2); }
+  .release-table .cell-component {
+    color: var(--text);
+    font-weight: 500;
+  }
+  .release-table .cell-version {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+  .release-table td a { white-space: nowrap; }
+  .release-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+</style>
+</head>
+<body>
+<!-- NAVBAR COMPONENT — injected from components/navbar.html by components/navbar.js -->
+<div id="navbar" data-active="news">
+  <noscript>
+    <div class="container" style="display:flex; align-items:center; gap:18px; flex-wrap:wrap; padding-top:14px; padding-bottom:14px; font-size:0.9rem;">
+      <a href="../index.html" style="font-weight:600;">OpenAN</a>
+      <a href="../index.html#about">About</a>
+      <a href="../best-practices.html">Best Practices</a>
+      <a href="../architecture.html">Architecture</a>
+      <a href="../index.html#roadmap">Roadmap</a>
+      <a href="../index.html#community">Community</a>
+      <a href="../governance.html">Governance</a>
+      <a href="../news.html">News</a>
+    </div>
+  </noscript>
+</div>
+
+<div class="page">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="breadcrumb-sep" aria-hidden="true">/</span>
+    <a href="../news.html">News</a>
+    <span class="breadcrumb-sep" aria-hidden="true">/</span>
+    <span class="breadcrumb-current" aria-current="page">OpenAN 2026 Winter Release</span>
+  </nav>
+
+  <header class="hero hero--long">
+    <div class="hero-copy">
+      <p class="tag">OpenAN 2026 Winter Release</p>
+      <h1><span class="wordmark">Open<span class="wordmark-an">AN</span></span> 2026 <mark>Winter Release</mark></h1>
+      <p class="lede"><span class="num">10</span> modules, <span class="num">6</span> brand new, <span class="num">4</span> enhanced — <mark>the nervous system of agent teamwork</mark>: a registry for <b>identity</b>, orchestration for <b>intent</b>, execution engines for <b>action</b>, and observability for <b>sight</b>.</p>
+      <p class="subtitle">News &middot; December 21, 2026 &middot; by OpenAN</p>
+      <div class="news-pills">
+        <span class="category-pill release">Release</span>
+        <span class="news-tag">Winter Release</span>
+        <span class="news-tag">AN L4</span>
+      </div>
+    </div>
+
+    <div class="collage">
+      <figure class="print print--a">
+        <img src="../src/images/news/covers/openan-2026-winter-release.svg" width="1600" height="1000" alt="OpenAN 2026 Winter Release cover">
+      </figure>
+    </div>
+  </header>
+
+  <!-- PART 1 — feature on the new release -->
+  <div class="section">
+    <p>OpenAN is an autonomous network open source project collection. Through a series of open source projects it supports the development and deployment of telecom agents, enables multi-vendor, cross-layer and cross-domain integration, and accelerates autonomous networks toward L4.</p>
+    <p>This release covers ten modules: Registry Center, Orchestration Center, A2A-T SDK (Python and Java), Knowledge Service, Workflow Execution Engine SDK (Python and Java), Observation Center, Observability SDK, and the Unified Portal. Six modules are new in this release, and four existing modules are enhanced over v26.06. OpenAN versions are numbered by year and season, so 2026 Winter marks the winter 2026 release.</p>
+  </div>
+
+  <div class="section">
+    <h2>What's New in the Winter Release</h2>
+    <ul>
+      <li><strong>Knowledge Service (new, v1.0.0)</strong> — new OpenAN Knowledge Service v1.0.0. It provides document and graph knowledge bases, retrieval-flow orchestration, and knowledge-base Q&amp;A. The project includes a Knowledge Studio frontend and a FastAPI backend, uses PostgreSQL (pgvector) to store business data and vectors, and OpenSearch for keyword search. It exposes knowledge retrieval and Q&amp;A through REST and SSE APIs, and can be deployed independently.</li>
+      <li><strong>Workflow Execution Engine SDK (new, v1.0.0, Python and Java)</strong> — a workflow execution engine SDK for hosting PSOP-based workflows. It supports PSOP dynamic loading and parsing, DAG dependency analysis, parallel task scheduling, A2A-T protocol interaction, execution state management, event callbacks and asynchronous event notification, and reports workflow execution to the Orchestration Center.</li>
+      <li><strong>Unified Portal (new, v1.2.0)</strong> — a plugin-based, single entry point for component services: agent management, workflow design, execution replay and observability, with user management, role-based access control and read-only guest access.</li>
+      <li><strong>Observation Center (new, v1.0.0)</strong> — a multi-agent collaboration observation center that provides observation signal storage and display, plus integration with third-party observability tools and platforms.</li>
+      <li><strong>Observability SDK (new, v1.0.0)</strong> — a multi-agent collaboration observability SDK built on OpenTelemetry, providing trace, metric and log collection for collaboration scenarios, OTLP data reporting, and easier integration of observability into applications.</li>
+      <li><strong>A2A-T SDK v1.2.3 (enhanced)</strong> — full implementation of the four A2A-T protocol extensions aligned with TMF IG1453 and IG1453A, multi-agent collaboration observability with OpenTelemetry, and pre-built Structured Prompt templates for scenarios such as RAN energy saving, IP RAN fault handling, wireless fault handling and dedicated-line complaint handling.</li>
+      <li><strong>Registry Center v1.2.0 (enhanced)</strong> — enhances agent registration, review and operations: AgentCard required-field validation and discovery filtering, a review state machine with unified publish, reject, unpublish and deprecate actions across REST, CLI and Web (unpublished cards return to pending review), heartbeat detection and webhook change broadcast, agent layer registration and layer queries, MySQL and GaussDB storage backends, an integration access plane, a Web console and security hardening.</li>
+      <li><strong>Orchestration Center v1.2.0 (enhanced)</strong> — enhances workflow generation, execution and governance: role-based workflows, SPG solution package import and BPMN 2.0 export; thin dispatch with execution reporting and node-level replay; configurable vector retrieval, sandbox verification, login and user management, read-only guest access, MySQL and multi-instance storage, and Portal integration.</li>
+    </ul>
+    <div class="highlight">Ten modules in one release — six new, four enhanced — spanning agent registration, orchestration, knowledge, execution, observability and a unified portal.</div>
+  </div>
+
+  <!-- PART 2 — release table (component / release / doc) + links -->
+  <div class="section">
+    <h2>Releases and User Guides</h2>
+    <p>The release is published per module. Each row links to the module's GitHub release and its user guide.</p>
+    <div class="release-table-wrap">
+      <table class="release-table">
+        <thead>
+          <tr>
+            <th scope="col">Type</th>
+            <th scope="col">Component</th>
+            <th scope="col">Version</th>
+            <th scope="col">Release</th>
+            <th scope="col">User Guide</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="cell-type">Enhanced</td>
+            <td class="cell-component">Registry Center</td>
+            <td class="cell-version">v1.2.0</td>
+            <td><a href="https://github.com/project-openan/registry-center/releases/tag/v1.2.0" target="_blank" rel="noopener">Release &#8599;</a></td>
+            <td><a href="https://github.com/project-openan/registry-center/blob/main/docs/en/Registry%20Center%20User%20Guide.md" target="_blank" rel="noopener">User Guide &#8599;</a></td>
+          </tr>
+          <tr>
+            <td class="cell-type">Enhanced</td>
+            <td class="cell-component">Orchestration Center</td>
+            <td class="cell-version">v1.2.0</td>
+            <td><a href="https://github.com/project-openan/orchestration-center/releases/tag/v1.2.0" target="_blank" rel="noopener">Release &#8599;</a></td>
+            <td><a href="https://github.com/project-openan/orchestration-center/blob/main/docs/en/Orchestration%20Center%20User%20Guide.md" target="_blank" rel="noopener">User Guide &#8599;</a></td>
+          </tr>
+          <tr>
+            <td class="cell-type">Enhanced</td>
+            <td class="cell-component">A2A-T SDK (Python)</td>
+            <td class="cell-version">v1.2.3</td>
+            <td><a href="https://github.com/project-openan/a2a-t-sdk-python/releases/tag/v1.2.3" target="_blank" rel="noopener">Release &#8599;</a></td>
+            <td><a href="https://github.com/project-openan/a2a-t-sdk-python/blob/v1.2.3/docs/en/developer_guide.md" target="_blank" rel="noopener">Developer Guide &#8599;</a></td>
+          </tr>
+          <tr>
+            <td class="cell-type">Enhanced</td>
+            <td class="cell-component">A2A-T SDK (Java)</td>
+            <td class="cell-version">v1.2.3</td>
+            <td><a href="https://github.com/project-openan/a2a-t-sdk-java/releases/tag/v1.2.3" target="_blank" rel="noopener">Release &#8599;</a></td>
+            <td><a href="https://github.com/project-openan/a2a-t-sdk-java/blob/v1.2.3/docs/en/developer_guide.md" target="_blank" rel="noopener">Developer Guide &#8599;</a></td>
+          </tr>
+          <tr>
+            <td class="cell-type is-new">New</td>
+            <td class="cell-component">Knowledge Service</td>
+            <td class="cell-version">v1.0.0</td>
+            <td><a href="https://github.com/project-openan/knowledge-service/releases/tag/v1.0.0" target="_blank" rel="noopener">Release &#8599;</a></td>
+            <td><a href="https://github.com/project-openan/knowledge-service/blob/main/docs/en/User_Guide.md" target="_blank" rel="noopener">User Guide &#8599;</a></td>
+          </tr>
+          <tr>
+            <td class="cell-type is-new">New</td>
+            <td class="cell-component">Workflow Execution Engine SDK (Python)</td>
+            <td class="cell-version">v1.0.0</td>
+            <td><a href="https://github.com/project-openan/workflow-engine-sdk-python/releases/tag/v1.0.0" target="_blank" rel="noopener">Release &#8599;</a></td>
+            <td><a href="https://github.com/project-openan/workflow-engine-sdk-python" target="_blank" rel="noopener">Repository &#8599;</a></td>
+          </tr>
+          <tr>
+            <td class="cell-type is-new">New</td>
+            <td class="cell-component">Workflow Execution Engine SDK (Java)</td>
+            <td class="cell-version">v1.0.0</td>
+            <td><a href="https://github.com/project-openan/workflow-engine-sdk-java/releases/tag/v1.0.0" target="_blank" rel="noopener">Release &#8599;</a></td>
+            <td><a href="https://github.com/project-openan/workflow-engine-sdk-java" target="_blank" rel="noopener">Repository &#8599;</a></td>
+          </tr>
+          <tr>
+            <td class="cell-type is-new">New</td>
+            <td class="cell-component">Unified Portal</td>
+            <td class="cell-version">v1.2.0</td>
+            <td><a href="https://github.com/project-openan/openan-portal/releases/tag/v1.2.0" target="_blank" rel="noopener">Release &#8599;</a></td>
+            <td><a href="https://github.com/project-openan/openan-portal" target="_blank" rel="noopener">Repository &#8599;</a></td>
+          </tr>
+          <tr>
+            <td class="cell-type is-new">New</td>
+            <td class="cell-component">Observation Center</td>
+            <td class="cell-version">v1.0.0</td>
+            <td><a href="https://github.com/project-openan/observability-center/releases/tag/v1.0.0" target="_blank" rel="noopener">Release &#8599;</a></td>
+            <td><a href="https://github.com/project-openan/observability-center/blob/main/docs/en/Observation%20Center%20User%20Guide.md" target="_blank" rel="noopener">User Guide &#8599;</a></td>
+          </tr>
+          <tr>
+            <td class="cell-type is-new">New</td>
+            <td class="cell-component">Observability SDK</td>
+            <td class="cell-version">v1.0.0</td>
+            <td><a href="https://github.com/project-openan/observability-sdk-java/releases/tag/v1.0.0" target="_blank" rel="noopener">Release &#8599;</a></td>
+            <td><a href="https://github.com/project-openan/observability-sdk-java" target="_blank" rel="noopener">Repository &#8599;</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="release-links">
+      <a class="btn btn-primary" href="https://github.com/project-openan" target="_blank" rel="noopener">OpenAN on GitHub &#8599;</a>
+      <a class="btn btn-ghost" href="https://github.com/project-openan/docs/blob/main/en/release_notes.md" target="_blank" rel="noopener">Full release notes &#8599;</a>
+    </div>
+  </div>
+
+  <p class="footer-note">An LF Networking Candidate Project</p>
+</div>
+
+<script src="../components/navbar.js"></script>
+</body>
+</html>
