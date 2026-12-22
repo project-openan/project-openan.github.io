@@ -12,6 +12,15 @@
 <link rel="stylesheet" href="../components/navbar.css">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="theme-paper.css">
+<style>
+  /* ---------- session video ----------
+     An embedded YouTube player: one click on YouTube's own play button
+     starts it. */
+  .video { margin: 0; }
+  .video figcaption { margin-top: 10px; font-size: .85rem; line-height: 1.5; color: var(--ink-soft); }
+  .video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: var(--ink); }
+  .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+</style>
 </head>
 <body>
 <!-- NAVBAR COMPONENT — injected from components/navbar.html by components/navbar.js -->
@@ -77,6 +86,21 @@
 
   <div class="section">
     <p>[Tokyo, Japan, December 10, 2026] — At the LFN ONE Summit, Yonglong Wang, Lead of the OpenAN A2A-T Working Group, delivered a keynote titled “A2A-T Enables AN L4 Multi-Agent Collaboration.” He shared the core design philosophy and key value of A2A-T—a telecom-oriented agent interaction protocol—along with its open-source progress and global joint innovation practices, calling on industry partners to widely adopt A2A-T, advance it from pilot trials to live-network commercial deployment, co-build the OpenAN open-source ecosystem, and accelerate AN L4 deployment.</p>
+  </div>
+
+  <div class="section">
+    <h2>Watch the Session</h2>
+    <figure class="video">
+      <div class="video-frame">
+        <iframe src="https://www.youtube.com/embed/D_m9YNLnYFQ?rel=0"
+                title="A2A-T Enables AN L4 Multi-Agent Collaboration - Yonglong Wang, Huawei Technologies Co., Ltd."
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+      </div>
+      <figcaption>Yonglong Wang — “A2A-T Enables AN L4 Multi-Agent Collaboration” (10:46)</figcaption>
+    </figure>
   </div>
 
   <div class="section">
