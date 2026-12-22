@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>News — Inaugural OpenAN Summit Successfully Held, Driving Large-Scale Level 4 Autonomous Networks Deployment Through Open Collaboration | OpenAN</title>
+<title>News — Inaugural OpenAN Summit Successfully Held at ONE Summit, Driving Large-Scale Level 4 Autonomous Networks Deployment Through Open Collaboration | OpenAN</title>
 <meta name="description" content="The inaugural OpenAN Summit at ONE Summit in Tokyo brought together LFN and five OpenAN member organizations, launched the first OpenAN Technical White Paper, and presented the 2026 OpenAN Outstanding Contribution Awards.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,6 +37,17 @@
   /* wide photos (white paper launch, awards) stay inside the reading width */
   .print--wide { max-width: 760px; margin: 24px auto 0; }
 
+  /* ---------- talk videos ----------
+     Each talk is an embedded YouTube player: one click on YouTube's own play
+     button starts it. Same 16:9 frame as the player on the best-practices
+     case pages. */
+  .video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--void); }
+  .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  /* in a speaker card the player spans the full card width, under the text and photo */
+  .section--split .video-row { grid-column: 1 / -1; }
+  /* the ONE Summit keynote runs at full section width */
+  .video--lead { margin: 24px 0 20px; }
+
   /* closing band has no photo column on this page */
   .band-body { grid-template-columns: 1fr; }
 
@@ -68,14 +79,14 @@
     <span class="breadcrumb-sep" aria-hidden="true">/</span>
     <a href="../news.html">News</a>
     <span class="breadcrumb-sep" aria-hidden="true">/</span>
-    <span class="breadcrumb-current" aria-current="page">Inaugural OpenAN Summit Successfully Held, Driving Large-Scale Level 4 Autonomous Networks Deployment Through Open Collaboration</span>
+    <span class="breadcrumb-current" aria-current="page">Inaugural OpenAN Summit Successfully Held at ONE Summit, Driving Large-Scale Level 4 Autonomous Networks Deployment Through Open Collaboration</span>
   </nav>
 
   <!-- text-only hero: no cover collage, no seal -->
   <header class="hero hero--text hero--long">
     <div class="hero-copy">
       <p class="tag">OpenAN Summit 2026 &middot; Tokyo</p>
-      <h1>Inaugural OpenAN Summit Successfully Held, Driving Large-Scale <mark>Level 4 Autonomous Networks</mark> Deployment Through Open Collaboration</h1>
+      <h1>Inaugural OpenAN Summit Successfully Held at ONE Summit, Driving Large-Scale <mark>Level 4 Autonomous Networks</mark> Deployment Through Open Collaboration</h1>
       <p class="subtitle">News &middot; December 11, 2026 &middot; by OpenAN</p>
       <div class="news-pills">
         <span class="category-pill event">Event</span>
@@ -88,34 +99,86 @@
 
   <div class="section">
     <p>[December 11, 2026, TOKYO] The inaugural OpenAN Summit took place during Linux Foundation Networking’s (LFN) Open Networking &amp; Edge Summit (ONE Summit). Speakers from LFN and five OpenAN member organizations ——China Mobile, Orange, Huawei, Personal, and ZTE shared their latest advancements and real-world implementations, and jointly launched the first OpenAN Technical White Paper to guide the future evolution of OpenAN and the Autonomous Networks industry. The summit also honored organizations and individuals with the 2026 OpenAN Outstanding Contribution Awards.</p>
+    <p>ONE Summit Japan 2026 ran on December 10–11 at Toranomon Hills Forum in Tokyo. OpenAN was on the main-hall stage on the morning of December 11, and in Hall B2 from 10:30 to 12:30 JST for the OpenAN Summit itself. Every talk below is available on video.</p>
+  </div>
+
+  <div class="section">
+    <h2>ONE Summit: the OpenAN keynote in the main hall</h2>
+    <figure class="print print--wide">
+      <img src="../src/images/news/contents/openan-summit-2026/shaosen-wang-one-summit-keynote.jpg" width="1600" height="1069" alt="Shaosen Wang delivering the OpenAN keynote in the main hall at ONE Summit 2026, Tokyo">
+      <figcaption>Shaosen Wang delivering the OpenAN keynote in the main hall at ONE Summit 2026, Tokyo</figcaption>
+    </figure>
+    <p>At 09:40 JST on December 11, Shaosen Wang, Co-Chair of the OpenAN Adopter Advisory Committee (AAC) and General Manager of Huawei’s Autonomous Driving Network (ADN) Solution, delivered the keynote “OpenAN: The Key to Accelerate Autonomous Networks L4 Deployment” in ONE Summit’s Main Hall A+B.</p>
+    <p>Shaosen Wang, Co-Chair of the OpenAN Adopter Advisory Committee (AAC) and General Manager of Huawei’s Autonomous Driving Network (ADN) Solution, noted that Autonomous Networks are rapidly evolving toward Autonomous Enterprises. He emphasized that the industry must define standardized value stream models to embed end-to-end autonomous workflows directly into production processes. By leveraging the OpenAN open-source ecosystem to build three core pillars—A2A-T Components, the Agent Framework, and AN Ontology—the industry can accelerate commercial adoption at scale and maximize the business value of Level 4 Autonomous Networks (AN L4).</p>
+    <p>Also at ONE Summit: <a href="2026-12-10-a2a-t-one-summit-keynote.html">Yonglong Wang’s A2A-T keynote</a>.</p>
+    <figure class="print video--lead">
+      <div class="video-frame">
+        <iframe src="https://www.youtube.com/embed/JIzWciJee18?rel=0&amp;start=0&amp;end=575"
+                title="Keynote: OpenAN: The Key to Accelerate Autonomous Networks L4 Deployment - Sam Wang"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+      </div>
+      <figcaption>Shaosen Wang — “OpenAN: The Key to Accelerate Autonomous Networks L4 Deployment”, ONE Summit main hall (9:35)</figcaption>
+    </figure>
+  </div>
+
+  <div class="section">
+    <h2>From the main hall to the OpenAN Summit</h2>
+    <p>At 10:30 JST the OpenAN Summit opened in Hall B2 for a half-day program of its own, in which LFN and the five member organizations presented the project’s architecture, its deployments, and its roadmap. These are the talks of the OpenAN Summit.</p>
   </div>
 
   <div class="section section--split">
     <p>In his opening remarks, Arpit Joshipura, General Manager of Networking, Edge, and IoT at the Linux Foundation, provided a comprehensive overview of the LFN open-source ecosystem, telecom Agentic Network architecture, and cross-sub-foundation collaboration workflows. Looking ahead to 2027, he noted that the telecom industry will accelerate its shift toward a next-generation network stack featuring higher speeds, open interfaces, and purpose-built optimization for Agentic Networks.</p>
     <figure class="print print--4x3">
-      <img src="../src/images/news/contents/openan-summit-2026/arpit-joshipura-opening.jpg" width="905" height="679" alt="Arpit Joshipura delivering opening speech">
+      <img src="../src/images/news/contents/openan-summit-2026/arpit-joshipura-opening.jpg" width="905" height="679" loading="lazy" alt="Arpit Joshipura delivering opening speech">
       <figcaption>Arpit Joshipura delivering opening speech</figcaption>
     </figure>
-  </div>
-
-  <div class="section section--split">
-    <p>Shaosen Wang, Co-Chair of the OpenAN Architecture Advisory Committee (AAC) and General Manager of Huawei’s Autonomous Driving Network (ADN) Solution, noted that Autonomous Networks are rapidly evolving toward Autonomous Enterprises. He emphasized that the industry must define standardized value stream models to embed end-to-end autonomous workflows directly into production processes. By leveraging the OpenAN open-source ecosystem to build three core pillars—A2A-T Components, the Agent Framework, and AN Ontology—the industry can accelerate commercial adoption at scale and maximize the business value of Level 4 Autonomous Networks (AN L4).</p>
-    <figure class="print print--4x3">
-      <img src="../src/images/news/contents/openan-summit-2026/shaosen-wang.jpg" width="1047" height="785" alt="Shaosen Wang, OpenAN AAC Co-Chair and General Manager of Huawei’s ADN Solution, delivering a speech">
-      <figcaption>Shaosen Wang, OpenAN AAC Co-Chair and General Manager of Huawei’s ADN Solution, delivering a speech</figcaption>
+    <figure class="print video-row">
+      <div class="video-frame">
+        <iframe src="https://www.youtube.com/embed/6UTzE7QSRKY?rel=0"
+                title="OpenAN Mini Summit: Open Source Networking &amp; AI Native Evolution - Arpit Joshipura"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+      </div>
+      <figcaption>Arpit Joshipura — “Open Source Networking &amp; AI Native Evolution” (9:30)</figcaption>
     </figure>
   </div>
 
   <div class="section section--split">
     <p>Yijun Yu, Chair of the OpenAN Technical Steering Committee (TSC), said: "Through the agile operation of the OpenAN open-source project and ongoing Proof of Concept (PoC) validations, our components have iterated rapidly around the real-world needs of operators and vendors, delivering substantial gains in both functionality and performance. As more ecosystem partners join and diverse real-world scenarios are introduced, OpenAN will continue to roll out practical, production-ready components—giving fresh impetus to the large-scale deployment of Autonomous Networks."</p>
     <figure class="print print--4x3">
-      <img src="../src/images/news/contents/openan-summit-2026/yijun-yu.jpg" width="805" height="604" alt="Yijun Yu, Chair of the OpenAN TSC delivering a speech">
+      <img src="../src/images/news/contents/openan-summit-2026/yijun-yu.jpg" width="805" height="604" loading="lazy" alt="Yijun Yu, Chair of the OpenAN TSC delivering a speech">
       <figcaption>Yijun Yu, Chair of the OpenAN TSC delivering a speech</figcaption>
+    </figure>
+    <figure class="print video-row">
+      <div class="video-frame">
+        <iframe src="https://www.youtube.com/embed/OlmjrsbQY5A?rel=0"
+                title="OpenAN Mini Summit: OpenAN Technical Achievements &amp; Roadmap - Yijun Yu"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+      </div>
+      <figcaption>Yijun Yu — “OpenAN Technical Achievements &amp; Roadmap” (15:37)</figcaption>
     </figure>
   </div>
 
   <div class="section">
     <p>Kailai Zhang from China Mobile reviewed the evolution of the WAIMO platform—expanding from fault management in 2025 to end-to-end customer complaint handling in 2026, with the A2A-T protocol driving marked performance improvements. Walking through the closed-loop complaint resolution workflow across the four core components of A2A-T, he shared plans to scale WAIMO deployments across additional regions while deepening China Mobile's contributions to the open-source community.</p>
+    <figure class="print video-row">
+      <div class="video-frame">
+        <iframe src="https://www.youtube.com/embed/0RqsIhSSJxo?rel=0"
+                title="OpenAN Mini Summit: A2A-T Multi-Agent Collaboration for Automatic Complaint Handling - Kailai Zhang"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+      </div>
+      <figcaption>Kailai Zhang — “A2A-T Multi-Agent Collaboration for Automatic Complaint Handling” (14:42)</figcaption>
+    </figure>
   </div>
 
   <div class="section section--split">
@@ -124,13 +187,35 @@
       <img src="../src/images/news/contents/openan-summit-2026/mohammed-el-barhichi.jpg" width="1200" height="802" loading="lazy" alt="Mohammed El Barhichi from Orange presenting A2A-T deployment practices">
       <figcaption>Mohammed El Barhichi from Orange sharing A2A-T deployment practices</figcaption>
     </figure>
+    <figure class="print video-row">
+      <div class="video-frame">
+        <iframe src="https://www.youtube.com/embed/BLkRxEzxCiE?rel=0"
+                title="OpenAN Mini Summit: A2A-T in Action: Operator Agent Meets Vendor Agent for RAN Energy Efficiency - M. El Barhichi"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+      </div>
+      <figcaption>Mohammed El Barhichi — “A2A-T in Action: Operator Agent Meets Vendor Agent for RAN Energy Efficiency” (18:27)</figcaption>
+    </figure>
   </div>
 
   <div class="section section--split">
-    <p>Lucas from Personal noted that as agents become ubiquitous across telecom networks, multi-agent collaboration is becoming an industry imperative, making centralized governance essential. Addressing this challenge, he detailed the architecture of Personal’s proprietary agent management system, sharing the operator’s latest advances in multi-agent orchestration and control.</p>
+    <p>Lucas Etcheverry from Personal noted that as agents become ubiquitous across telecom networks, multi-agent collaboration is becoming an industry imperative, making centralized governance essential. Addressing this challenge, he detailed the architecture of Personal’s proprietary agent management system, sharing the operator’s latest advances in multi-agent orchestration and control.</p>
     <figure class="print">
-      <img src="../src/images/news/contents/openan-summit-2026/lucas.jpg" width="1200" height="802" loading="lazy" alt="Lucas from Personal presenting the operator's agent management system">
-      <figcaption>Lucas from Personal presenting the operator's agent management system</figcaption>
+      <img src="../src/images/news/contents/openan-summit-2026/lucas.jpg" width="1200" height="802" loading="lazy" alt="Lucas Etcheverry from Personal presenting the operator's agent management system">
+      <figcaption>Lucas Etcheverry from Personal presenting the operator's agent management system</figcaption>
+    </figure>
+    <figure class="print video-row">
+      <div class="video-frame">
+        <iframe src="https://www.youtube.com/embed/NChj5uK5sbE?rel=0"
+                title="OpenAN Mini Summit: From Isolated Agents to an Interoperable Agent Ecosystem - Lucas Etcheverry"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+      </div>
+      <figcaption>Lucas Etcheverry — “From Isolated Agents to an Interoperable Agent Ecosystem” (12:57)</figcaption>
     </figure>
   </div>
 
@@ -139,6 +224,17 @@
     <figure class="print">
       <img src="../src/images/news/contents/openan-summit-2026/mengdi-li.jpg" width="1200" height="801" loading="lazy" alt="Mengdi Li from ZTE presenting the from protocol to graph approach">
       <figcaption>Mengdi Li from ZTE presenting the "from protocol to graph" approach</figcaption>
+    </figure>
+    <figure class="print video-row">
+      <div class="video-frame">
+        <iframe src="https://www.youtube.com/embed/mFkufz7hi4k?rel=0"
+                title="OpenAN Mini Summit: From Protocol to Graph: ZTE's Practice in Multi-Agent Collaboration - Li Mengdi"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+      </div>
+      <figcaption>Mengdi Li — “From Protocol to Graph: ZTE’s Practice in Multi-Agent Collaboration” (10:35)</figcaption>
     </figure>
   </div>
 
