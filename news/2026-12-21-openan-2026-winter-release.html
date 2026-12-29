@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>News — OpenAN 2026 Winter Release | OpenAN</title>
-<meta name="description" content="The OpenAN 2026 Winter Release ships ten modules — six new components including the Knowledge Service, Workflow Engine SDKs, Unified Portal and Observation Center, plus enhancements to the Registry Center, Orchestration Center and A2A-T SDK.">
+<meta name="description" content="The OpenAN 2026 Winter Release ships ten modules — six new components including the Knowledge Service, Workflow Engine SDKs, Unified Portal and Observability Center, plus enhancements to the Registry Center, Orchestration Center and A2A-T SDK.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -179,7 +179,7 @@
   <!-- PART 1 — feature on the new release -->
   <div class="section">
     <p>OpenAN is an autonomous network open source project collection. Through a series of open source projects it supports the development and deployment of telecom agents, enables multi-vendor, cross-layer and cross-domain integration, and accelerates autonomous networks toward L4.</p>
-    <p>This release covers ten modules: Registry Center, Orchestration Center, A2A-T SDK (Python and Java), Knowledge Service, Workflow Engine SDK (Python and Java), Observation Center, Observability SDK (Java), and the Unified Portal. Six modules are new in this release, and four existing modules are enhanced over v26.06. OpenAN versions are numbered by year and season, so 2026 Winter marks the winter 2026 release.</p>
+    <p>This release covers ten modules: Registry Center, Orchestration Center, A2A-T SDK (Python and Java), Knowledge Service, Workflow Engine SDK (Python and Java), Observability Center, Observability SDK (Java), and the Unified Portal. Six modules are new in this release, and four existing modules are enhanced over v26.06. OpenAN versions are numbered by year and season, so 2026 Winter marks the winter 2026 release.</p>
   </div>
 
   <div class="section">
@@ -188,7 +188,7 @@
       <li><strong>Knowledge Service (new, v1.0.0)</strong> — new OpenAN Knowledge Service v1.0.0. It provides document and graph knowledge bases, retrieval-flow orchestration, and knowledge-base Q&amp;A. The project includes a Knowledge Studio frontend and a FastAPI backend, uses PostgreSQL (pgvector) to store business data and vectors, and OpenSearch for keyword search. It exposes knowledge retrieval and Q&amp;A through REST and SSE APIs, and can be deployed independently.</li>
       <li><strong>Workflow Engine SDK (Python) and Workflow Engine SDK (Java) (new, v1.0.0)</strong> — a Workflow Engine SDK for hosting PSOP-based workflows. It supports PSOP dynamic loading and parsing, DAG dependency analysis, parallel task scheduling, A2A-T protocol interaction, execution state management, event callbacks and asynchronous event notification, and reports workflow execution to the Orchestration Center.</li>
       <li><strong>Unified Portal (new, v1.2.0)</strong> — a plugin-based, single entry point for component services: agent management, workflow design, execution replay and observability, with user management, role-based access control and read-only guest access.</li>
-      <li><strong>Observation Center (new, v1.0.0)</strong> — a multi-agent collaboration observation center that provides observation signal storage and display, plus integration with third-party observability tools and platforms.</li>
+      <li><strong>Observability Center (new, v1.0.0)</strong> — a multi-agent collaboration observability center that provides observation signal storage and display, plus integration with third-party observability tools and platforms.</li>
       <li><strong>Observability SDK (Java) (new, v1.0.0)</strong> — a Java multi-agent collaboration observability SDK built on OpenTelemetry, providing trace, metric and log collection for collaboration scenarios, OTLP data reporting, and easier integration of observability into applications.</li>
       <li><strong>A2A-T SDK (Python) and A2A-T SDK (Java) (v1.2.3, enhanced)</strong> — full implementation of the four A2A-T protocol extensions aligned with TMF IG1453 and IG1453A, multi-agent collaboration observability with OpenTelemetry, and pre-built Structured Prompt templates for scenarios such as RAN energy saving, IP RAN fault handling, wireless fault handling and dedicated-line complaint handling.</li>
       <li><strong>Registry Center v1.2.0 (enhanced)</strong> — enhances agent registration, review and operations: AgentCard required-field validation and discovery filtering, a review state machine with unified publish, reject, unpublish and deprecate actions across REST, CLI and Web (unpublished cards return to pending review), heartbeat detection and webhook change broadcast, agent layer registration and layer queries, MySQL and GaussDB storage backends, an integration access plane, a Web console and security hardening.</li>
@@ -271,7 +271,7 @@
           </tr>
           <tr>
             <td class="cell-type">Component</td>
-            <td class="cell-component">Observation Center<sup class="badge-new">New</sup></td>
+            <td class="cell-component">Observability Center<sup class="badge-new">New</sup></td>
             <td class="cell-version">v1.0.0</td>
             <td><a href="https://github.com/project-openan/observability-center/releases/tag/v1.0.0" target="_blank" rel="noopener">Release &#8599;</a></td>
             <td><a href="https://github.com/project-openan/observability-center/blob/main/docs/en/Observation%20Center%20User%20Guide.md" target="_blank" rel="noopener">User Guide &#8599;</a></td>
